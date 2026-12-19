@@ -1,38 +1,63 @@
 {
   "schema_version": 1,
-  "snapshot_at": "2026-11-06T01:06:56.176035+02:00",
-  "exported_at": "2026-11-06T01:08:52.277748+02:00",
-  "experiment_count": 44,
-  "primary_report_count": 64,
+  "snapshot_at": "2026-12-19T15:47:58.419232+02:00",
+  "exported_at": "2026-12-19T15:54:14.762123+02:00",
+  "experiment_count": 86,
+  "primary_report_count": 87,
   "status_counts": {
-    "completed": 37,
+    "running": 1,
+    "completed": 72,
+    "estimate": 4,
+    "cancelled": 4,
+    "prepared": 2,
     "analysis": 2,
-    "cancelled": 2,
-    "failed": 1,
-    "estimate": 1,
-    "prepared": 1
+    "failed": 1
   },
-  "html_pages": 79,
-  "verified_links": 2336,
-  "bytes": 267167349,
+  "html_pages": 112,
+  "verified_links": 3251,
+  "bytes": 346669850,
   "files": [
     {
       "path": "dashboard-simple.html",
-      "bytes": 82915,
-      "sha256": "1bca3ce031edea3b315364ec510cba4a336738e1ed73f589c7c32830f00eeae3",
-      "source_sha256": "09f998c256336c2458b96b78dbd4d7e836d0da1e81d9cab74bef909fd7135c00"
+      "bytes": 232682,
+      "sha256": "6bf16fcf13c4ecb49fcecd276f0720c0402eccbf36401a1a7f5ade2472e40b4d",
+      "source_sha256": "ad014b4e325217bbb94de39df6bd769d4fe86b9b5875f1f2ed16b51096f94f2a"
     },
     {
       "path": "dashboard.html",
-      "bytes": 347864,
-      "sha256": "c38c1dee246898d25f8954149a0c4ce22c737716af41bffe7f76406803a1cbca",
-      "source_sha256": "bb53bcf880b0938ff2a775126e681a1042d01b55b7e41258e9dd89b87dbdc5a5"
+      "bytes": 531251,
+      "sha256": "2514c6ae2c474cee802c58c0b71a185cf9026f38e1fb283eba0912d619d092ee",
+      "source_sha256": "2048be6afe00b314716ec037ab9938552a3c4341cad6d584844ef56c39ffaca9"
     },
     {
       "path": "diagnostics/2026-10-07-mac-diagnostic.json",
       "bytes": 6692,
       "sha256": "fe12f50a77ac0c78b83e7b23b2ab5c4f07137b7c6a11335d84b5aaa7b850c3a2",
       "source_sha256": "fe12f50a77ac0c78b83e7b23b2ab5c4f07137b7c6a11335d84b5aaa7b850c3a2"
+    },
+    {
+      "path": "experiments/llada-moe-ab200-50-20261211/report.html",
+      "bytes": 325626,
+      "sha256": "e7d23df93c9387fca6be4d605f8d926b5151c4b7f24f0ec56de4171ec6cacb76",
+      "source_sha256": "38455be90adcabbf26935c4801ce8b50b6b6fd18311038f4f291000ff1a3a78b"
+    },
+    {
+      "path": "experiments/llada-moe-improve-1m-20261210/report.html",
+      "bytes": 2839546,
+      "sha256": "7d9f5aa517d8b40a40156037836573291f48d78a26543a007368e866e4a233d4",
+      "source_sha256": "a2a483ffae82c33ab686a291c87589269c1a7629459e85a1ad7bce1d56a4de83"
+    },
+    {
+      "path": "experiments/llada-moe-passes-20261210/report.html",
+      "bytes": 2195337,
+      "sha256": "4e8a7eb75e0ed5079bf8e830c9f0a780ed2d5a818f482483d4b48750a28e4c00",
+      "source_sha256": "fcf32b4a8e9b9a0e958fd4080bfb3ad7c89495cdd3f5c44791ceea3116b03ddf"
+    },
+    {
+      "path": "experiments/llada-moe-refill5-20261210/report.html",
+      "bytes": 2023860,
+      "sha256": "fd4d6d59d305d2887503de9b2f0378af5404eaa17d3624ad14317c6be9ee94f8",
+      "source_sha256": "305a2b62671ac853d23538c6891cfc6a483165bcab75fd91c2ed3e710e061d78"
     },
     {
       "path": "experiments/llada-tsp-100k-l40s-20261023-224c60/experiment.html",
@@ -1020,9 +1045,9 @@
     },
     {
       "path": "experiments/llada-tsp20-300k-mask5to8-4l40s-20261030-508fc3/results/report.html",
-      "bytes": 10733,
-      "sha256": "20985af96a5cf0abbfc5c32b49ab5fc7063617d5ced7ec6e93de93aa709aca2b",
-      "source_sha256": "233ccc6e024962bab278e2c570bc9073ee745454975622974d608cb06970211f"
+      "bytes": 10739,
+      "sha256": "3e16138aa2a9c6adf75a4ae8d82e7fca1ebaf9f6c05a5511613ebcd22f696c01",
+      "source_sha256": "4d823aec4b26bd7f0b5b94ff748f7b887a899b68d6937bc82e647c819423574f"
     },
     {
       "path": "experiments/llada-tsp20-300k-mask5to8-4l40s-20261030-508fc3/results/slurm-accounting.txt",
@@ -1692,9 +1717,9 @@
     },
     {
       "path": "experiments/llada-tsp20-500k-remask-dup03-4l40-20261028-be3024/results/report.html",
-      "bytes": 317291,
-      "sha256": "5971918011b5104c8b21b3aec92b5a94be12550012fa451dce97f4eb99c88187",
-      "source_sha256": "321694e7c8cc9e2a5e5e0d8d744cb4c050780b8b87ebfdd7883cfde01059fd8c"
+      "bytes": 317297,
+      "sha256": "86b974ee780ec71077b204163c2e6740488bb68b78308b881f9ecdcc5db7c2b7",
+      "source_sha256": "28f766ada9681403e971ec3559f4a67e3004191ce2e000356cc8502a34ab1efc"
     },
     {
       "path": "experiments/llada-tsp20-500k-remask-dup03-4l40-20261028-be3024/results/result-report.txt",
@@ -1716,44 +1741,44 @@
     },
     {
       "path": "experiments/llada-tsp20-allproj20k-4h200-20261031-01a182/report.html",
-      "bytes": 2645,
-      "sha256": "42828d5c4cc090a82d5aad46b800d01036c56ee108d3aef5067c3ae419b177b2",
+      "bytes": 2652,
+      "sha256": "880794ef38230e5983d103503dc5220c62281e8fab53a29e7854f7b91646897c",
       "source_sha256": "470308120e82941c1c635d194de2fc23f5bbbf4aceae23f84db97589de99170d"
     },
     {
       "path": "experiments/llada-tsp20-allproj20k-4h200-20261031-01a182/tsp20/results/report.html",
-      "bytes": 22214,
-      "sha256": "88feee9398191cc61ef6665f59ae730bb255ce2bb8944df1fb493d6536b9e78c",
+      "bytes": 685388,
+      "sha256": "39fbabbf6e67106bc092a017809f04a5ccd640d7c1b96eb3d573b8b5988701ea",
       "source_sha256": "af3a65767e6902be7c805e3e428d7888479006c46d3486e73a397af91455fa91"
     },
     {
       "path": "experiments/llada-tsp20-attention20k-4h200-20261031-01a182/report.html",
-      "bytes": 43245,
-      "sha256": "8892f930e1fe1162691022064dcaa7384e87a04192005b7a912f676a38b16b15",
+      "bytes": 43252,
+      "sha256": "ed07cc65a5437f898a4c79b4c612b5b3db91456d889f788cb9fd121a7edfd1c4",
       "source_sha256": "731aa5f328a99b6cf35eec2bf0bf465961ee33093a4c7bee9e2ec9288e39ffef"
     },
     {
       "path": "experiments/llada-tsp20-attention20k-4h200-20261031-01a182/tsp20/results/report.html",
-      "bytes": 22438,
-      "sha256": "10c70527c93de7cbc5b1b2b2e44cfaa853df7c634c731ef1fc61a4d86e45f81b",
+      "bytes": 685822,
+      "sha256": "b2efbe0b63694300edf99e175aa28eb22b706acedc315a61c8e719f69cd426ca",
       "source_sha256": "f537b36784e87680197cb9d5803298998ba7d231f267ee6e0f8a5cbd2ebdbd34"
     },
     {
       "path": "experiments/llada-tsp20-qkv20k-4h200-20261031-01a182/report.html",
-      "bytes": 2392,
-      "sha256": "d2383fb0fd4db9ce5a2b22b6673af86447c0ad9b48cc33c11c7613a62e783c88",
+      "bytes": 2399,
+      "sha256": "c999b33224e2be4455f7a3affb822e7d4c41ec4ec4b32b938c6b059656c895a6",
       "source_sha256": "d5cc3cb16e6e829b5618b68f78ea3dd07d10434d23b8f3259c3fb05d176f3e43"
     },
     {
       "path": "experiments/llada-tsp20-qkv20k-4h200-20261031-01a182/tsp20/results/report.html",
-      "bytes": 22122,
-      "sha256": "d3b133c4d30ce67b4b189fbce2113eb7587c5b695fc52b3d9bcd24a937773270",
+      "bytes": 685463,
+      "sha256": "4446ac0bbdeb6d360b06811d605803d587b13ed48e3cf312baa5d3e95fde144d",
       "source_sha256": "30b3069c3e123773a26fb21c8da14531189930349c9c42c12b1f51635aca8fab"
     },
     {
       "path": "experiments/llada-tsp20-quality100k-eos512-4gpu-20261101-01a182/report.html",
-      "bytes": 54799,
-      "sha256": "26065c567f81cf571647dc8d86c9190c08d601685791e213feb11efd47ef71cf",
+      "bytes": 54806,
+      "sha256": "661882878ad057844174fd7a16b0fafe27822af4078738c7a8898f7684f31c60",
       "source_sha256": "6671933347130ccf255c777734e5a11785ab853a0ca2071039f2699a5a9ac575"
     },
     {
@@ -1764,26 +1789,26 @@
     },
     {
       "path": "experiments/llada-tsp20-quality100k-eos512-4gpu-20261101-01a182/tsp20/results/report.html",
-      "bytes": 93257,
-      "sha256": "cf037d6581f683624bfd90be8365565284a158de0fa97f7caded5cfd47610ee3",
+      "bytes": 1040193,
+      "sha256": "569ea008b4847cbf18461ff33e5dd1d45a1de23b729241457cddafee5f4c81e5",
       "source_sha256": "b648a17ce9eacadc626d2672b8614f5bccaeb925422ce12b644e0546d7bb1074"
     },
     {
       "path": "experiments/llada-tsp20-quality500k-4h200-20261031-01a182/diagnostics/20261101/report.html",
-      "bytes": 3454,
-      "sha256": "5e87ade99367d76be01f27b61e3de82156ea64f5701c63553fd85a3c5fd58d5f",
+      "bytes": 3468,
+      "sha256": "36bbb8b9f98c632662d3009cd8ae3116a5d95e736b986ff60bfe69d4aa6dc037",
       "source_sha256": "e460e1a84b693c47aca437d4ecf010620de409329237b226693bba9bb5f7e081"
     },
     {
       "path": "experiments/llada-tsp20-quality500k-4h200-20261031-01a182/report.html",
-      "bytes": 51213,
-      "sha256": "e337a03f26343148607fede02b0bd82404a3dac9d215b67a8ab0a09f572f9718",
+      "bytes": 51220,
+      "sha256": "15fa775398467b2447f9c95eba5014e8eb06c30564da9f743d4c4b9301501e76",
       "source_sha256": "7c18d3727111d38d2f46a71faf04cafa1447b1cf3d7faa703916d58996d656c1"
     },
     {
       "path": "experiments/llada-tsp20-quality500k-4h200-20261031-01a182/tsp20/results/report.html",
-      "bytes": 441014,
-      "sha256": "37b6ff2bfd2ebee57e188facfe3cf45ce2897a865cba8dc7e0ce3b0eb24df135",
+      "bytes": 1562450,
+      "sha256": "2cb1c6c0dee5e5f936dd313668ec0ff8b0e3dbb8b4bff3cd2e9d6b60a8c03a39",
       "source_sha256": "3ce015c723761388bc9dfcb4dd6b05ce847b65b5e7dc55ec2f42ac622638de09"
     },
     {
@@ -1965,6 +1990,174 @@
       "bytes": 198052,
       "sha256": "31f6ea487441bbb5d7e86bf2e432af73786ce94d01545957c9a4d59de733052e",
       "source_sha256": "31f6ea487441bbb5d7e86bf2e432af73786ce94d01545957c9a4d59de733052e"
+    },
+    {
+      "path": "experiments/mis-er200-20261217/report.html",
+      "bytes": 1437692,
+      "sha256": "122ca93de16778a4073f2442782e4e561edb79e4a0c1c20838cad68fc5faf7f5",
+      "source_sha256": "9b1e2cc198b2f48c5b945eca4862c67007761fdb9aed657d819e8a936adc4a7d"
+    },
+    {
+      "path": "experiments/mis-hints-window-20261216/report.html",
+      "bytes": 398368,
+      "sha256": "0da42a6706dc94854a6a55bb9244ba93e2f4e128bdd8a9ebcafcdcfa904aa925",
+      "source_sha256": "7311676747e44ae8ca553c59163af9abc70763953f85466cea4415124dd37bf8"
+    },
+    {
+      "path": "experiments/mis-llmcosolver-lora-20261213/launch.html",
+      "bytes": 10195,
+      "sha256": "2b592a811b94e0bae758dc01771026396c925f8503de9a5509ac90f6ebbe8ea1",
+      "source_sha256": "847ef2a5239499909b25e0cc7e270e6c2a69210443e5cf92f2d65c364b1181b7"
+    },
+    {
+      "path": "experiments/mis-llmcosolver-lora-20261213/results/report.html",
+      "bytes": 4897762,
+      "sha256": "5054701775371ec37f021fe434365ff5e5e24ca37753047ab7cdae7f764bc406",
+      "source_sha256": "97d033a4b915fc04449891a2b2bfcff4eb92cc6d208bff25d5b819940eb82931"
+    },
+    {
+      "path": "experiments/mis-mix-10-200-20261218/results/report.html",
+      "bytes": 16504060,
+      "sha256": "7b244ed284f107900cbd2ec251e7c194ead737f2befb4ec375ceb106f049d114",
+      "source_sha256": "65f92024780f3703c84cf666c9456a77ba3b6cba5b8b360bd3a2543272ccf128"
+    },
+    {
+      "path": "experiments/mis-mix-1m-128-20261216/report.html",
+      "bytes": 4779456,
+      "sha256": "a1a49d28f55cac7c7ed570b308e2cf16e894987f4b6ac160496c30a41060cc29",
+      "source_sha256": "881398af73d6747f17c96fbc96a8a37aa1ae210e6a12941530ab24c3a2c426c9"
+    },
+    {
+      "path": "experiments/mis-mix-1m-er512-20261217/report.html",
+      "bytes": 2046911,
+      "sha256": "df1e0daa518e61932796f6ff53b374a6744d7ffc2409b0e4f2856cee559042d6",
+      "source_sha256": "b4a69ef38d339afe0094a88b735f61eb09fff4ed0fb71a22c8a68443ddabab35"
+    },
+    {
+      "path": "experiments/mis-solver-1m-20261217/report.html",
+      "bytes": 8904155,
+      "sha256": "476f6a7a58dc5ad62639b006b8c2b6703fb8d177a6550f399699a76e2a66e696",
+      "source_sha256": "0006e62d49cc5dc7ea9bdec25f5a545c2f191ea7b5403041dcf7cb765a378aff"
+    },
+    {
+      "path": "experiments/mis-window128-retest-20261216/report.html",
+      "bytes": 4729399,
+      "sha256": "979e4543267db2634d3b4d88dad9c2126d780eab60667a85b4de7cbe9cdfd76d",
+      "source_sha256": "e8375c7a8f669bffd72621c6986ac85786bf6cf580e52b9b9f302e7d004943e7"
+    },
+    {
+      "path": "experiments/mis100-llmcosolver-20261213/receipts/graph-embed.html",
+      "bytes": 99749,
+      "sha256": "3148a3346177109ff5c2fbd232900cad8e81f8a237272fc723311d716dab1ad2",
+      "source_sha256": "ed6a6351a1393f9621c4a39fb2b6133682cf30986b50e5ea46bedf786cebf392"
+    },
+    {
+      "path": "experiments/mis100-llmcosolver-20261213/results/report.html",
+      "bytes": 866194,
+      "sha256": "331658c036be699a48197e25d36900ae2fa374de7eefad52d41ebb428c862bd9",
+      "source_sha256": "4e96a660747a38ec8a95e089caf7313e090cbd626bac5e4288cd2643ad7a283f"
+    },
+    {
+      "path": "experiments/mis100-sft-500k-20261212/results/report.html",
+      "bytes": 1760130,
+      "sha256": "535b799def3b51fb7231638a1c4f1eede11633ddc7261067aad2efc1b281928b",
+      "source_sha256": "5dfa2979f95d1675cb697471707bd49748dc413e2aa501aeba35a0451e11216b"
+    },
+    {
+      "path": "experiments/moe-bridge512-50-20261212/results/remasking.html",
+      "bytes": 1007811,
+      "sha256": "58a66655be44f5421230df0d02f7541d09991e70cd79ac1370d72eb6f18ce7e0",
+      "source_sha256": "4134463b0b81794ed79f3167ca92cad3086ee800af72949a7e4ec199e38f8db2"
+    },
+    {
+      "path": "experiments/moe-bridge512-50-20261212/results/report.html",
+      "bytes": 39612,
+      "sha256": "b42bbbe1f5a1ffa24e1027f6ec6d24e014009b88b4f0935115ee284af970ccad",
+      "source_sha256": "4d8db961bdd7b69d462c24132ce2040bb271348c19fe86f8df85ba5ab7faabdd"
+    },
+    {
+      "path": "experiments/moe-llmcosolver-large100-20261212/results/remasking.html",
+      "bytes": 1949621,
+      "sha256": "b4932b4d6885cd0907511179d0123b72ffcf59d78be2b7eade60705a2aeb78fd",
+      "source_sha256": "f2eeec680a50376ef4f59c345936bd5bef15a5e0e490a0328936acbf30607aae"
+    },
+    {
+      "path": "experiments/moe-llmcosolver-large100-20261212/results/report.html",
+      "bytes": 59554,
+      "sha256": "ce9008f0a3d905b281586cc8e64781a30dc87c4651e2a593d6318a0c84bbf173",
+      "source_sha256": "7a26313592e1fd9e74f21f2afdcf3fa87215c4e1c03ad8cd6ed07ede458125ad"
+    },
+    {
+      "path": "experiments/moe-mask512-50-20261212/results/diagnosis.html",
+      "bytes": 162889,
+      "sha256": "bbb2427bee5626e416204aa1b1c4c6cf3ec7ad10303774a016151aef5d143efe",
+      "source_sha256": "90499fd940d765c9eac1ba7f7f4530ad0ce01ec460b6a108e185e24dec84edfc"
+    },
+    {
+      "path": "experiments/moe-mask512-50-20261212/results/remasking.html",
+      "bytes": 719197,
+      "sha256": "131e025b29d8591197ed13d7c3b6520064af9be2ee1744db83054877ac96a6d8",
+      "source_sha256": "f03dd185fdc29a2056063b26e726ecbf146269674b1b9bfc6752157579fe0322"
+    },
+    {
+      "path": "experiments/moe-mask512-50-20261212/results/report.html",
+      "bytes": 1039359,
+      "sha256": "a9f69b66a43b49317bbf20d82b5ec9631efd2c89e70eadf1d326314a8ee3cf0b",
+      "source_sha256": "571fe70ebd0a0bfdc69d8a0b8447770794fcab3a339d2e799b7b32fc58b5241e"
+    },
+    {
+      "path": "experiments/qwen3-mdlm-tsp100-1024-20261209/report.html",
+      "bytes": 21719,
+      "sha256": "c3130bbbdcafbc319ed88a9809b2e1a2aea3b74396656dd0f71c28a9120fd161",
+      "source_sha256": "f7ebe5edd1242283fe7e4de447aa18f646191bf7e673429e7f44bedba2ac342f"
+    },
+    {
+      "path": "experiments/qwen3-mdlm-tsp100-epoch1-20261209/report.html",
+      "bytes": 8625,
+      "sha256": "4f125dd775bbd29dcadeaec53c71f3a4335a71b45b817c38296e0f9dd3cf865f",
+      "source_sha256": "825ad8f73107a6665d18bffa26f94eb523f869f6f76bdedc4fef9ff37e5f0962"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/cases.html",
+      "bytes": 7284056,
+      "sha256": "62fe9ef577ba509750fdede3c92f2e93355298e6bf4b33f58938bdc2641a35b9",
+      "source_sha256": "f920383324c668622f997977eabe04e744ddd2a8286c2eed88c83e54cbb49195"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/report.html",
+      "bytes": 146960,
+      "sha256": "3c377d24e02abf84cf46d4c643b43bf4a0120b8794d337662d24a720a5a198eb",
+      "source_sha256": "a25e03bded114381067d2a6ddddd9a59ae73504173542b273b70872fd5302570"
+    },
+    {
+      "path": "experiments/tsp100-full-20261207/report.html",
+      "bytes": 1352233,
+      "sha256": "0173aa1b643c3f51cf333ff5c73e33a6e0b3977ee1d23e95c00060976106e848",
+      "source_sha256": "57e09d3a61ba684c38012c1e5e2ca21a2a35416a66a15221550299ee31d570dd"
+    },
+    {
+      "path": "experiments/tsp100-refill-probe-20261207/report.html",
+      "bytes": 54800,
+      "sha256": "c17bc40f7fe1b867040d264057734aa040f6239ee27ed0bf1bd93980e21c7590",
+      "source_sha256": "7bdb1595deb0c916ae64a392946e86c1df3c405d20c50c9dc25bbe6ecde89182"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/cases.html",
+      "bytes": 7349083,
+      "sha256": "35cd803949c4768e7b69b93058bac071596d842c79afa8ff60202006f999d02a",
+      "source_sha256": "ed6342860c527b3047fa6a222068314faf04866acc2315b4beb3c67e1c7b8e45"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/offline-report.html",
+      "bytes": 22776,
+      "sha256": "fe6d336eb5845e5a4dc10f9e4a14f7fdde88ae33d18ed4b63700f07fd7c32681",
+      "source_sha256": "52ecc1c509ec95b48f276860822ad9efcee40c4eb1b4edb87c2c303baa20b08c"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/report.html",
+      "bytes": 54194,
+      "sha256": "0c246c61528fac934039039a945a1b03cf81b8d462e68e3ed5881b5e646382da",
+      "source_sha256": "b4c5bf9140a12ddb8559eeefa163ac7a3983dc7e8dd520c6c54d28b43d0f6b5d"
     },
     {
       "path": "newton/results/newton-test-1455428.out",
@@ -3012,9 +3205,9 @@
     },
     {
       "path": "outputs/llada-tsp10-remask256-fresh-20261029-3092aa/results/report.html",
-      "bytes": 459867,
-      "sha256": "4a821976103704df13f1c6ac96e368d83bd929d83f4d4e7662fcfaf9514d4c8e",
-      "source_sha256": "80285554a53d5451d171e9f7f6c0008508f7618e515bfdedcb2b11f9b0807bb9"
+      "bytes": 459873,
+      "sha256": "634416f6bc57a1e1ce0d23527071393af4cd2f97dee79e83e4b772fb41e9859d",
+      "source_sha256": "30cf60bbb92acbf94ef2009a58140836e4d82c6f84fb5dce15e10007b1b02dc5"
     },
     {
       "path": "outputs/llada-tsp10-remask256-fresh-20261029-3092aa/results/run.json",
@@ -4092,9 +4285,9 @@
     },
     {
       "path": "outputs/llada-tsp20-mask5to8-remask256-20261030-5ce141/results/report.html",
-      "bytes": 482027,
-      "sha256": "194682edcda319e8b030a1e944564d5cdb6efdde7b072aeed5c3cfb036d2223c",
-      "source_sha256": "88f1a0fc0a28a8069c87fdd1b87df360b98420d54b5dd5648146f4b9534151e8"
+      "bytes": 482033,
+      "sha256": "e9e3805e053285bebbfdb3aa47583da3c9e63d26298624c123bb367387b33237",
+      "source_sha256": "74c626dbb9df0b2ab2f2ea84e9a244e4a6f3f37245065973b9d7f8290b1d6a4c"
     },
     {
       "path": "outputs/llada-tsp20-mask5to8-remask256-20261030-5ce141/results/run.json",
@@ -4848,9 +5041,9 @@
     },
     {
       "path": "outputs/llada-tsp20-remask256-unfiltered-20261029-839410/results/report.html",
-      "bytes": 554807,
-      "sha256": "60ef0dbeeb5a74b39e6dea4c6427ccf5f73564bba0e41ec6bde757451d30678d",
-      "source_sha256": "5452224996147b51bcb5585c0d80bd0ee9a37b92a0afdf11819e8f4c957bd0c7"
+      "bytes": 554813,
+      "sha256": "03e1f017c64afab1ca840477f50cbd67fb7e51179478a49230aefaaf2302b02a",
+      "source_sha256": "d2439c7de0a4b2d9afea8b15264ffe65bd325d011bc78253979a8ee8e7da83c2"
     },
     {
       "path": "outputs/llada-tsp20-remask256-unfiltered-20261029-839410/results/run.json",
@@ -5544,9 +5737,9 @@
     },
     {
       "path": "outputs/llada-tsp40-remask256-fresh-20261029-3092aa/results/comparison.html",
-      "bytes": 9735,
-      "sha256": "6fb4e2487324e4e64208279137f2ddbded99061fb176125e41d4628fa4b6a40f",
-      "source_sha256": "1fae7b4c0328c92d5e3e513653d42799b1ce7928fde9a0fb8b8c3e793616b5f7"
+      "bytes": 9741,
+      "sha256": "5dad43022b83454b52c8b53ec29e094e8f55437dc3bdd60899dd2e024cfcd764",
+      "source_sha256": "ba2e06f7d2a7d028b7a0c7849155234a6c1ac2b6fcb49ab0193454eb024331ff"
     },
     {
       "path": "outputs/llada-tsp40-remask256-fresh-20261029-3092aa/results/paired-summary.json",
@@ -5562,9 +5755,9 @@
     },
     {
       "path": "outputs/llada-tsp40-remask256-fresh-20261029-3092aa/results/report.html",
-      "bytes": 829756,
-      "sha256": "f9d52bd2ce0d3dcd339cd3d96b18069d798db46a83f09e39c6b2e564a2ab4392",
-      "source_sha256": "63640780f5f74789bb6c005cbdb6a8b3289a94010a5a783a613a8a0cc6e04e4a"
+      "bytes": 829762,
+      "sha256": "6e2b099a9d69f7a2da2cd800b0c94c04f9abc21c506ee119dd445d2ac6c78fe9",
+      "source_sha256": "62648ee596a7c0c323ccc45fdf5abeda574c2bc90c20983f26d2b855b0153efe"
     },
     {
       "path": "outputs/llada-tsp40-remask256-fresh-20261029-3092aa/results/run.json",
@@ -5883,9 +6076,19 @@
       "bytes": 58968,
       "sha256": "aabddcc9f8d37b2c9f9b681208f3f5998b1de2a8c7d5d833ecaebeeed45ed791",
       "source_sha256": "aabddcc9f8d37b2c9f9b681208f3f5998b1de2a8c7d5d833ecaebeeed45ed791"
+    },
+    {
+      "path": "plans/mis-llmcosolver-sft-500k-20261213/plan.html",
+      "bytes": 20056,
+      "sha256": "5648f266ffc4969638da0ed5c99913df4e62ca6318d36289ff0885d121f72844",
+      "source_sha256": "922f148cdff12739684713c7fe41e95cfd38e0479c7aad8f1a40c584b890a07a"
     }
   ],
   "excluded": [
+    {
+      "path": "AGENTS.md",
+      "reason": "supporting file retained locally"
+    },
     {
       "path": "README.md",
       "reason": "supporting file retained locally"
@@ -5895,8 +6098,616 @@
       "reason": "supporting file retained locally"
     },
     {
-      "path": "about.html",
-      "reason": "not a regular local file"
+      "path": "experiments/llada-moe-ab200-50-20261211/A/eval-scores.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-ab200-50-20261211/A/receipts/isolation.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-ab200-50-20261211/A/receipts/preflight.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-ab200-50-20261211/A/receipts/submission.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-ab200-50-20261211/A/slurm.txt",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-ab200-50-20261211/B/eval-scores.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-ab200-50-20261211/B/failed/1579037/logs/1579037.log",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-ab200-50-20261211/B/failed/1579037/recovery.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-ab200-50-20261211/B/failed/1579037/slurm.txt",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-ab200-50-20261211/B/receipts/isolation.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-ab200-50-20261211/B/receipts/preflight.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-ab200-50-20261211/B/receipts/submission.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-ab200-50-20261211/B/slurm.txt",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-ab200-50-20261211/analysis.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-ab200-50-20261211/attempts.txt",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-ab200-50-20261211/audit.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-ab200-50-20261211/config.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-ab200-50-20261211/cost.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-ab200-50-20261211/paired.csv",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-ab200-50-20261211/raw-answers.txt",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-ab200-50-20261211/report.txt",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-ab200-50-20261211/run.sbatch",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-ab200-50-20261211/scores.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-ab200-50-20261211/stage_eval.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-ab200-50-20261211/status.txt",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-ab200-50-20261211/summary.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-improve-1m-20261210/audit_final.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-improve-1m-20261210/budget.txt",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-improve-1m-20261210/build_fixtures.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-improve-1m-20261210/cases.csv",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-improve-1m-20261210/data/evaluation.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-improve-1m-20261210/dense_loss.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-improve-1m-20261210/design.md",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-improve-1m-20261210/engine.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-improve-1m-20261210/evaluate.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-improve-1m-20261210/fit.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-improve-1m-20261210/handoff.txt",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-improve-1m-20261210/language.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-improve-1m-20261210/production/A-summary.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-improve-1m-20261210/production/B-summary.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-improve-1m-20261210/production/audit.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-improve-1m-20261210/production/paired.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-improve-1m-20261210/receipts/A-staging.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-improve-1m-20261210/receipts/B-staging.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-improve-1m-20261210/receipts/budget-cap.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-improve-1m-20261210/receipts/eval-isolation.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-improve-1m-20261210/receipts/producer-tests.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-improve-1m-20261210/receipts/production-check.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-improve-1m-20261210/receipts/rehearsal-pass.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-improve-1m-20261210/reconnect.cpp",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-improve-1m-20261210/report.txt",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-improve-1m-20261210/run-plan.txt",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-improve-1m-20261210/server-cpu.md",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-improve-1m-20261210/slurm.txt",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-passes-20261210/capture.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-passes-20261210/common.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-passes-20261210/cost.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-passes-20261210/diagnostics.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-passes-20261210/diagnostics.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-passes-20261210/first-errors.csv",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-passes-20261210/pinned.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-passes-20261210/plan.txt",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-passes-20261210/receipts/before-resume.sha256",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-passes-20261210/receipts/isolation.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-passes-20261210/run.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-passes-20261210/score.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-passes-20261210/scores.csv",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-passes-20261210/slurm.txt",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-passes-20261210/status.txt",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-passes-20261210/summary.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-refill5-20261210/analyse.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-refill5-20261210/audit_masks.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-refill5-20261210/chains.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-refill5-20261210/compare_origins.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-refill5-20261210/cost.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-refill5-20261210/historical-comparison.csv",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-refill5-20261210/historical-comparison.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-refill5-20261210/mask-audit.csv",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-refill5-20261210/mask-audit.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-refill5-20261210/paired.csv",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-refill5-20261210/panel.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-refill5-20261210/plan.txt",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-refill5-20261210/policy.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-refill5-20261210/receipts/isolation.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-refill5-20261210/refill.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-refill5-20261210/rounds.csv",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-refill5-20261210/slurm.txt",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-refill5-20261210/source.sha256",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-refill5-20261210/status.txt",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-refill5-20261210/summary.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-rl128-20261211/config.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-rl128-20261211/cost.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-rl128-20261211/evaluate128.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-rl128-20261211/receipts/isolation.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-rl128-20261211/receipts/preflight.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-rl128-20261211/run.sbatch",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-rl128-20261211/status.txt",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-rl200-50-20261211/config.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-rl200-50-20261211/cost.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-rl200-50-20261211/evaluate200.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-rl200-50-20261211/paired.csv",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-rl200-50-20261211/raw-answers.txt",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-rl200-50-20261211/receipts/isolation.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-rl200-50-20261211/receipts/preflight.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-rl200-50-20261211/receipts/submission.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-rl200-50-20261211/report.txt",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-rl200-50-20261211/run.sbatch",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-rl200-50-20261211/slurm.txt",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-rl200-50-20261211/status.txt",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-rl200-50-20261211/summary.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-rl64-20261210/active-cost.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-rl64-20261210/eval/baseline/complete.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-rl64-20261210/eval/final/complete.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-rl64-20261210/evaluate_rl.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-rl64-20261210/full-tour-rl.md",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-rl64-20261210/receipts/admission.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-rl64-20261210/receipts/export-diagnosis.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-rl64-20261210/receipts/pilot.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-rl64-20261210/roll.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-rl64-20261210/slurm.txt",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-rl64-20261210/status.txt",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-rl64-20261210/train/resume.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-rl64-20261210/train_rl.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-speed-20261208/plan.txt",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-speed-20261208/report.txt",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-speed-20261208/results.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-synthetic16-20261210/budget.txt",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-synthetic16-20261210/continue_train.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-synthetic16-20261210/dense_loss.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-synthetic16-20261210/evaluate.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-synthetic16-20261210/partial.csv",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-synthetic16-20261210/plan.txt",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-synthetic16-20261210/prepare.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-synthetic16-20261210/receipts/all-positions.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-synthetic16-20261210/receipts/dense-gpu.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-synthetic16-20261210/receipts/mask-study.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-synthetic16-20261210/receipts/real-masks.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-synthetic16-20261210/receipts/value-audit.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-synthetic16-20261210/report.txt",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-synthetic16-20261210/rl-design.md",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-synthetic16-20261210/slurm.txt",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-synthetic16-20261210/train.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-synthetic16-20261210/values.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-tsp100-h200-20261210/bench.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-tsp100-h200-20261210/confirm.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-tsp100-h200-20261210/cost.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-tsp100-h200-20261210/design.md",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-tsp100-h200-20261210/engine.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-tsp100-h200-20261210/measurement.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-tsp100-h200-20261210/plan.txt",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-tsp100-h200-20261210/report.txt",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-tsp100-h200-20261210/slurm.txt",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/llada-moe-tsp100-h200-20261210/views.py",
+      "reason": "supporting file retained locally"
     },
     {
       "path": "experiments/llada-tsp-100k-l40s-20261023-224c60/tsp10/profile-results/training-history.json",
@@ -6415,6 +7226,3154 @@
       "reason": "supporting file retained locally"
     },
     {
+      "path": "experiments/mis-er200-20261217/answers.csv",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-er200-20261217/inputs/graphs.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-er200-20261217/receipts/current.txt",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-er200-20261217/receipts/exact-seal.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-er200-20261217/receipts/plan.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-er200-20261217/receipts/prior-lengths.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-er200-20261217/receipts/prompts.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-er200-20261217/receipts/shared-inference.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-er200-20261217/recovery/receipts/plan.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-er200-20261217/results.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-er200-20261217/status.md",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-hints-window-20261216/answers.csv",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-hints-window-20261216/graphs.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-hints-window-20261216/receipts/accounting.txt",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-hints-window-20261216/receipts/checks.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-hints-window-20261216/receipts/choice.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-hints-window-20261216/receipts/cost.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-hints-window-20261216/receipts/inputs.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-hints-window-20261216/receipts/pause.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-hints-window-20261216/receipts/quick-selection.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-hints-window-20261216/receipts/quick-stop.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-hints-window-20261216/status.md",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-hints-window-20261216/verified.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-llmcosolver-continue-20261216/candidates/a4b/production/receipts/latest.parity",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-llmcosolver-continue-20261216/candidates/a4b/production/receipts/train.resume",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-llmcosolver-continue-20261216/candidates/a4b/production/receipts/train.updated",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-llmcosolver-continue-20261216/candidates/a4b/receipts/1614780-runtime.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-llmcosolver-continue-20261216/candidates/a4b/receipts/choice-full.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-llmcosolver-continue-20261216/candidates/a4b/receipts/cost.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-llmcosolver-continue-20261216/candidates/a4b/receipts/tests-full.txt",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-llmcosolver-continue-20261216/receipts/accounting-active.txt",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-llmcosolver-continue-20261216/receipts/checks.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-llmcosolver-continue-20261216/receipts/comparison.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-llmcosolver-continue-20261216/receipts/cpu-path.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-llmcosolver-continue-20261216/receipts/dataset-audit.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-llmcosolver-continue-20261216/receipts/forecast-sizes.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-llmcosolver-continue-20261216/receipts/latest.weights",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-llmcosolver-continue-20261216/receipts/selected-forecast.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-llmcosolver-continue-20261216/receipts/verified-start.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-llmcosolver-continue-20261216/receipts/views.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-llmcosolver-continue-20261216/status.md",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-llmcosolver-lora-20261213/production/receipts/1596249.modules",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-llmcosolver-lora-20261213/production/receipts/train.updated",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-llmcosolver-lora-20261213/production/receipts/zero.parity",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-llmcosolver-lora-20261213/receipts/1596249.live",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-llmcosolver-lora-20261213/receipts/accounting-production.txt",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-llmcosolver-lora-20261213/receipts/choice-full.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-llmcosolver-lora-20261213/receipts/collected.txt",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-llmcosolver-lora-20261213/receipts/dataset-audit.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-llmcosolver-lora-20261213/receipts/forecast.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-llmcosolver-lora-20261213/receipts/verified-start.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-llmcosolver-lora-20261213/results/answers.jsonl",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-llmcosolver-lora-20261213/results/mis-scores.csv",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-llmcosolver-lora-20261213/results/verified-scores.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-mix-10-200-20261218/er4/cases.csv",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-mix-10-200-20261218/er4/receipts/accounting.txt",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-mix-10-200-20261218/er4/verified.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-mix-10-200-20261218/large/cases.csv",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-mix-10-200-20261218/large/report.md",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-mix-10-200-20261218/large/verified.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-mix-10-200-20261218/maskco/cases.csv",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-mix-10-200-20261218/maskco/data/er.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-mix-10-200-20261218/maskco/matched/cases.csv",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-mix-10-200-20261218/maskco/matched/receipts/accounting.txt",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-mix-10-200-20261218/maskco/matched/receipts/p2-choice.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-mix-10-200-20261218/maskco/matched/verified.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-mix-10-200-20261218/maskco/mc4000/cases.csv",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-mix-10-200-20261218/maskco/mc4000/per_pass.csv",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-mix-10-200-20261218/maskco/mc4000/receipts/accounting.txt",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-mix-10-200-20261218/maskco/mc4000/verified.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-mix-10-200-20261218/maskco/receipts/accounting.txt",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-mix-10-200-20261218/maskco/receipts/reference.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-mix-10-200-20261218/maskco/verified.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-mix-10-200-20261218/preemption/1621308/production/receipts/train.resume",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-mix-10-200-20261218/preemption/1621308/receipts/accounting-active.txt",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-mix-10-200-20261218/preemption/1621308/receipts/cost.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-mix-10-200-20261218/preemption/1621308/receipts/forecast.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-mix-10-200-20261218/preemption/1621308/receipts/full-request.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-mix-10-200-20261218/preemption/1621308/receipts/verified-start.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-mix-10-200-20261218/production/ckpt/final.safetensors",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-mix-10-200-20261218/production/receipts/final.weights",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-mix-10-200-20261218/production/receipts/run.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-mix-10-200-20261218/production/receipts/train.done",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-mix-10-200-20261218/production/receipts/train.resume",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-mix-10-200-20261218/production/receipts/train.updated",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-mix-10-200-20261218/production/receipts/zero.parity",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-mix-10-200-20261218/qa-comparison.md",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-mix-10-200-20261218/rb/cases.csv",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-mix-10-200-20261218/rb/receipts/accounting.txt",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-mix-10-200-20261218/rb/verified.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-mix-10-200-20261218/receipts/accounting-active.txt",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-mix-10-200-20261218/receipts/checks.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-mix-10-200-20261218/receipts/choice-full.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-mix-10-200-20261218/receipts/choice-full2.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-mix-10-200-20261218/receipts/cluster-first.txt",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-mix-10-200-20261218/receipts/comparison-recovery.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-mix-10-200-20261218/receipts/comparison.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-mix-10-200-20261218/receipts/cost-recovery.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-mix-10-200-20261218/receipts/cpu-path.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-mix-10-200-20261218/receipts/dataset-audit.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-mix-10-200-20261218/receipts/er4-data.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-mix-10-200-20261218/receipts/er4-rehearsal.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-mix-10-200-20261218/receipts/er41-choice.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-mix-10-200-20261218/receipts/forecast.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-mix-10-200-20261218/receipts/full2-request.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-mix-10-200-20261218/receipts/graphstream.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-mix-10-200-20261218/receipts/import.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-mix-10-200-20261218/receipts/large-data.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-mix-10-200-20261218/receipts/omit-tsp100-check.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-mix-10-200-20261218/receipts/omit-tsp100.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-mix-10-200-20261218/receipts/preemption.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-mix-10-200-20261218/receipts/rb-data.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-mix-10-200-20261218/receipts/rb-rehearsal.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-mix-10-200-20261218/receipts/rb-sample.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-mix-10-200-20261218/receipts/rb1-choice.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-mix-10-200-20261218/receipts/recovery-hashes.txt",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-mix-10-200-20261218/receipts/replay.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-mix-10-200-20261218/receipts/server-done.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-mix-10-200-20261218/receipts/solver-tests.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-mix-10-200-20261218/receipts/throughput.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-mix-10-200-20261218/receipts/trained-sizes.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-mix-10-200-20261218/receipts/verified-resume.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-mix-10-200-20261218/results/evaluation-status.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-mix-10-200-20261218/results/qa-drafts.csv",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-mix-10-200-20261218/results/verified.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-mix-10-200-20261218/scope.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-mix-10-200-20261218/status.md",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-mix-1m-128-20261216/answers.csv",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-mix-1m-128-20261216/answers.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-mix-1m-128-20261216/receipts/accounting.txt",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-mix-1m-128-20261216/receipts/checks.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-mix-1m-128-20261216/receipts/choice.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-mix-1m-128-20261216/receipts/roster.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-mix-1m-128-20261216/receipts/snapshot.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-mix-1m-128-20261216/receipts/training-lineage.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-mix-1m-128-20261216/status.md",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-mix-1m-128-20261216/timings.md",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-mix-1m-128-20261216/verified.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-mix-1m-er512-20261217/answers.csv",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-mix-1m-er512-20261217/answers.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-mix-1m-er512-20261217/heldout.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-mix-1m-er512-20261217/receipts/accounting.txt",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-mix-1m-er512-20261217/receipts/checks.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-mix-1m-er512-20261217/receipts/choice.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-mix-1m-er512-20261217/receipts/graphs-audit.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-mix-1m-er512-20261217/receipts/roster.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-mix-1m-er512-20261217/receipts/snapshot.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-mix-1m-er512-20261217/status.md",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-mix-1m-er512-20261217/verified.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-ones-250k-20261219/engine.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-ones-250k-20261219/launch.md",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-ones-250k-20261219/prepare.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-ones-250k-20261219/production/receipts/train.progress",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-ones-250k-20261219/production/receipts/train.updated",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-ones-250k-20261219/receipts/cpu-path.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-ones-250k-20261219/receipts/forecast.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-ones-250k-20261219/scope.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-ones-250k-20261219/status.md",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-solver-1m-20261217/answers.csv",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-solver-1m-20261217/production/done.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-solver-1m-20261217/production/draft128/1617094-smoke-evaluation.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-solver-1m-20261217/production/draft128/child/verified.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-solver-1m-20261217/production/final.weights",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-solver-1m-20261217/receipts/legacy-eval-disabled.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-solver-1m-20261217/receipts/preemption-1616237.txt",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-solver-1m-20261217/receipts/restore-status.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-solver-1m-20261217/receipts/status-final-check.txt",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-solver-1m-20261217/results.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-solver-1m-20261217/status.md",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-solver-1m-20261217/verify_completed.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-window128-retest-20261216/answers.csv",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-window128-retest-20261216/continuation-rows.csv",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-window128-retest-20261216/diagnosis.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-window128-retest-20261216/receipts/accounting.txt",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-window128-retest-20261216/receipts/checks.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-window128-retest-20261216/receipts/choice.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-window128-retest-20261216/receipts/cost.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-window128-retest-20261216/receipts/prior-path.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-window128-retest-20261216/receipts/roster.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-window128-retest-20261216/receipts/snapshot.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-window128-retest-20261216/receipts/training-lineage.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-window128-retest-20261216/status.md",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis-window128-retest-20261216/verified.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis100-llmcosolver-20261213/prepare.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis100-llmcosolver-20261213/receipts/accounting-final.txt",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis100-llmcosolver-20261213/receipts/choice.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis100-llmcosolver-20261213/receipts/data-audit.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis100-llmcosolver-20261213/results/answers.jsonl",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis100-llmcosolver-20261213/results/checks.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis100-llmcosolver-20261213/results/graphs.csv",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis100-llmcosolver-20261213/results/summary.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis100-llmcosolver-20261213/run_eval.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis100-llmcosolver-20261213/sampling/analysis.md",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis100-llmcosolver-20261213/scope.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis100-sft-500k-20261212/engine.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis100-sft-500k-20261212/fit.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis100-sft-500k-20261212/production/logs/1579994-train.jsonl",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis100-sft-500k-20261212/production/receipts/final.panel",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis100-sft-500k-20261212/production/receipts/final.weights",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis100-sft-500k-20261212/production/receipts/train.updated",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis100-sft-500k-20261212/production/results/final-mis-016.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis100-sft-500k-20261212/receipts/accounting-final.txt",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis100-sft-500k-20261212/receipts/dataset-audit.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis100-sft-500k-20261212/receipts/final-status.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis100-sft-500k-20261212/receipts/forecast.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis100-sft-500k-20261212/report.md",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis100-sft-500k-20261212/results/answers.jsonl",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis100-sft-500k-20261212/results/build_report.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis100-sft-500k-20261212/results/remasking.csv",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis100-sft-500k-20261212/results/report-audit.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis100-sft-500k-20261212/results/report.md",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis100-sft-500k-20261212/results/verified-scores.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis100-sft-500k-20261212/scope.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/mis100-sft-500k-20261212/timing/1579982/logs/1579982-mb6.jsonl",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/moe-bridge512-50-20261212/analysis/optimistic/summary.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/moe-bridge512-50-20261212/analysis/real-prefix/decisions.csv",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/moe-bridge512-50-20261212/config.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/moe-bridge512-50-20261212/cost.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/moe-bridge512-50-20261212/cuts.cpp",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/moe-bridge512-50-20261212/dashboard-entry.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/moe-bridge512-50-20261212/data/dataset.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/moe-bridge512-50-20261212/data/references.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/moe-bridge512-50-20261212/investigate.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/moe-bridge512-50-20261212/logs/1579881.out",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/moe-bridge512-50-20261212/manifest.sha256.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/moe-bridge512-50-20261212/policy.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/moe-bridge512-50-20261212/refill.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/moe-bridge512-50-20261212/rescore.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/moe-bridge512-50-20261212/results/F-000-4.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/moe-bridge512-50-20261212/results/answers.jsonl",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/moe-bridge512-50-20261212/results/paired.csv",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/moe-bridge512-50-20261212/results/raw-answers.txt",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/moe-bridge512-50-20261212/results/run.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/moe-bridge512-50-20261212/results/scores.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/moe-bridge512-50-20261212/results/summary.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/moe-bridge512-50-20261212/run.sbatch",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/moe-bridge512-50-20261212/slurm-accounting.txt",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/moe-bridge512-50-20261212/submission.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/moe-bridge512-50-20261212/timing/compare.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/moe-bridge512-50-20261212/timing/comparison.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/moe-bridge512-50-20261212/timing/control/bruno1/receipts/1579896/runtime.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/moe-bridge512-50-20261212/timing/control/nlp-l40-1/receipts/1579898/runtime.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/moe-bridge512-50-20261212/timing/control/nlp-l40-2/receipts/1579900/runtime.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/moe-bridge512-50-20261212/timing/report.md",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/moe-llmcosolver-large100-20261212/config.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/moe-llmcosolver-large100-20261212/dashboard-entry.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/moe-llmcosolver-large100-20261212/data/optima.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/moe-llmcosolver-large100-20261212/data/panel.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/moe-llmcosolver-large100-20261212/data/source-ids.csv",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/moe-llmcosolver-large100-20261212/diagnostic.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/moe-llmcosolver-large100-20261212/logs/1579933.out",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/moe-llmcosolver-large100-20261212/manifest.sha256.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/moe-llmcosolver-large100-20261212/policy.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/moe-llmcosolver-large100-20261212/receipts/placement.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/moe-llmcosolver-large100-20261212/receipts/sampling.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/moe-llmcosolver-large100-20261212/refill.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/moe-llmcosolver-large100-20261212/results/answers.jsonl",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/moe-llmcosolver-large100-20261212/results/diagnostic.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/moe-llmcosolver-large100-20261212/results/edge-lengths.csv",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/moe-llmcosolver-large100-20261212/results/eval-000/00.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/moe-llmcosolver-large100-20261212/results/paired.csv",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/moe-llmcosolver-large100-20261212/results/raw-answers.txt",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/moe-llmcosolver-large100-20261212/results/run.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/moe-llmcosolver-large100-20261212/results/scores.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/moe-llmcosolver-large100-20261212/results/summary.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/moe-llmcosolver-large100-20261212/run.sbatch",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/moe-llmcosolver-large100-20261212/score.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/moe-llmcosolver-large100-20261212/slurm-accounting.txt",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/moe-llmcosolver-large100-20261212/submission.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/moe-mask512-50-20261212/analysis/cycles/training-replay.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/moe-mask512-50-20261212/analysis/cycles/verification.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/moe-mask512-50-20261212/config.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/moe-mask512-50-20261212/cost.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/moe-mask512-50-20261212/dashboard-entry.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/moe-mask512-50-20261212/data/dataset.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/moe-mask512-50-20261212/data/references.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/moe-mask512-50-20261212/diagnose.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/moe-mask512-50-20261212/logs/1579797.out",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/moe-mask512-50-20261212/manifest.sha256.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/moe-mask512-50-20261212/policy.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/moe-mask512-50-20261212/receipts/alternatives-preview.txt",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/moe-mask512-50-20261212/receipts/placement.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/moe-mask512-50-20261212/receipts/replay-errors.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/moe-mask512-50-20261212/refill.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/moe-mask512-50-20261212/rescore.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/moe-mask512-50-20261212/results/F-000-4.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/moe-mask512-50-20261212/results/answers.jsonl",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/moe-mask512-50-20261212/results/edge-decisions.csv",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/moe-mask512-50-20261212/results/paired.csv",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/moe-mask512-50-20261212/results/raw-answers.txt",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/moe-mask512-50-20261212/results/run.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/moe-mask512-50-20261212/results/scores.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/moe-mask512-50-20261212/results/summary.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/moe-mask512-50-20261212/run.sbatch",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/moe-mask512-50-20261212/slurm-accounting.txt",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/moe-mask512-50-20261212/submission.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/moe-one-token-20261212/README.md",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/moe-one-token-20261212/archive/production/after/summary.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/moe-one-token-20261212/archive/production/audit.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/moe-one-token-20261212/archive/receipts/1579246-final.txt",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/moe-one-token-20261212/marginals.cpp",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/moe-one-token-20261212/steps.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/moe-pass-pilot-20261211/report.md",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/qwen3-mdlm-kernels-20261209/report.txt",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/qwen3-mdlm-kernels-20261209/results.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/qwen3-mdlm-kernels-20261209/scope.txt",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/qwen3-mdlm-mask1024-20261209/report.txt",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/qwen3-mdlm-mask1024-20261209/results.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/qwen3-mdlm-mask1024-20261209/scope.txt",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/qwen3-mdlm-speed-20261209/report.txt",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/qwen3-mdlm-speed-20261209/results.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/qwen3-mdlm-speed-20261209/scope.txt",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/qwen3-mdlm-tsp100-1024-20261209/config.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/qwen3-mdlm-tsp100-1024-20261209/data/fixed/manifest.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/qwen3-mdlm-tsp100-1024-20261209/head_train.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/qwen3-mdlm-tsp100-1024-20261209/outputs/eval/comparison.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/qwen3-mdlm-tsp100-1024-20261209/outputs/eval/ppo.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/qwen3-mdlm-tsp100-1024-20261209/outputs/eval/sft.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/qwen3-mdlm-tsp100-1024-20261209/outputs/head-warm/done.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/qwen3-mdlm-tsp100-1024-20261209/outputs/ppo/done.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/qwen3-mdlm-tsp100-1024-20261209/outputs/refreshed.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/qwen3-mdlm-tsp100-1024-20261209/outputs/sft/done.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/qwen3-mdlm-tsp100-1024-20261209/ppo_train.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/qwen3-mdlm-tsp100-1024-20261209/receipts/budget.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/qwen3-mdlm-tsp100-1024-20261209/receipts/newton-live-status.txt",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/qwen3-mdlm-tsp100-1024-20261209/receipts/post-preflight.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/qwen3-mdlm-tsp100-1024-20261209/receipts/report-audit.txt",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/qwen3-mdlm-tsp100-1024-20261209/rollout.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/qwen3-mdlm-tsp100-epoch1-20261209/outputs/eval/epoch-comparison.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/qwen3-mdlm-tsp100-epoch1-20261209/outputs/eval/sft.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/qwen3-mdlm-tsp100-epoch1-20261209/outputs/sft/done.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/qwen3-mdlm-tsp100-epoch1-20261209/receipts/final-status.txt",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/qwen3-mdlm-tsp100-epoch1-20261209/receipts/preflight.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/CONTROL.sha256",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/DIAGNOSTIC.sha256",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/MATCHED.sha256",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/RUN.txt",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/SHA256SUMS",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/all-settings.csv",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/attempts/1550481/SHA256SUMS",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/attempts/1550481/config.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/attempts/1550481/pilot.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/attempts/1550481/screen-job.txt",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/attempts/1550481/screen.sbatch",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/attempts/1550481/sft-screen-1550481.out",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/attempts/1550481/slurm.txt",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/attempts/1550481/train.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/attempts/1550483/SHA256SUMS",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/attempts/1550483/config.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/attempts/1550483/pilot.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/attempts/1550483/screen-job.txt",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/attempts/1550483/screen-model0.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/attempts/1550483/screen-model1.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/attempts/1550483/screen-model2.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/attempts/1550483/screen-model3.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/attempts/1550483/screen.sbatch",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/attempts/1550483/screen0.jsonl",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/attempts/1550483/screen1.jsonl",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/attempts/1550483/screen2.jsonl",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/attempts/1550483/screen3.jsonl",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/attempts/1550483/sft-screen-1550483.out",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/attempts/1550483/slurm.txt",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/attempts/1550483/train.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/budget_curve.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/check_training.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/checkpoint-sha256.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/codec.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/compute-estimate.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/compute-plan.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/config.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/control-audit.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/control-job.txt",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/control-missed-edits.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/control-outputs.sha256",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/control-plan.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/control-scores.jsonl",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/control-slurm.txt",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/control-status.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/control-summary.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/control.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/control.sbatch",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/control_score.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/cost-notes.txt",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/data/eval.jsonl",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/data/manifest.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/data/refs.jsonl",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/data/teacher-audit.jsonl",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/data/train-xy.jsonl",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/data/train.jsonl",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/diagnose_masks.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/diagnostic-input.jsonl",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/diagnostic-job.txt",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/diagnostic-manifest.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/diagnostic-outputs.sha256",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/diagnostic-plan.txt",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/diagnostic-scores.jsonl",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/diagnostic-slurm.txt",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/diagnostic-status.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/diagnostic-summary.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/diagnostic.sbatch",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/diagnostic_gpu.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/draft-comparison.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/draft_comparison.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/end_quality.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/env.sh",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/execution-status.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/final-audit.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/final-budget-curve.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/final-end-quality.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/final-job.txt",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/final-outputs.sha256",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/final-scores.jsonl",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/final-slurm.txt",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/final-status.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/final-summary.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/final.sbatch",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/forward.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/fresh-screen.sbatch",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/geometry.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/history/audit.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/history/evidence.txt",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/history/inventory.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/logs/sft-control-1550498.out",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/logs/sft-final-1550496.out",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/logs/sft-labels-1550515.out",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/logs/sft-matched-1550510.out",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/logs/sft-screen-1550481.out",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/logs/sft-screen-1550483.out",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/logs/sft-screen-1550486.out",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/mask-diagnostics.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/mask_head.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/matched-audit.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/matched-budget-curve.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/matched-end-quality.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/matched-job.txt",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/matched-outputs.sha256",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/matched-plan.txt",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/matched-scores.jsonl",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/matched-slurm.txt",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/matched-status.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/matched-summary.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/matched.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/matched.sbatch",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/matched_score.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/missed_edits.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/next-budget.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/next-estimate.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/next-experiment.txt",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/next_budget.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/outputs/control-done0.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/outputs/control-done1.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/outputs/control-done2.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/outputs/control-done3.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/outputs/control-model0.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/outputs/control-model1.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/outputs/control-model2.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/outputs/control-model3.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/outputs/control-proof0.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/outputs/control-proof1.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/outputs/control-proof2.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/outputs/control-proof3.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/outputs/control0.jsonl",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/outputs/control1.jsonl",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/outputs/control2.jsonl",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/outputs/control3.jsonl",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/outputs/diagnostic-done0.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/outputs/diagnostic-done1.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/outputs/diagnostic-done2.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/outputs/diagnostic-done3.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/outputs/diagnostic0.jsonl",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/outputs/diagnostic1.jsonl",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/outputs/diagnostic2.jsonl",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/outputs/diagnostic3.jsonl",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/outputs/final-done0.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/outputs/final-done1.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/outputs/final-done2.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/outputs/final-done3.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/outputs/final-model0.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/outputs/final-model1.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/outputs/final-model2.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/outputs/final-model3.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/outputs/final-proof0.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/outputs/final-proof1.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/outputs/final-proof2.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/outputs/final-proof3.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/outputs/final0.jsonl",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/outputs/final1.jsonl",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/outputs/final2.jsonl",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/outputs/final3.jsonl",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/outputs/matched/final-done0.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/outputs/matched/final-done1.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/outputs/matched/final-done2.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/outputs/matched/final-done3.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/outputs/matched/final-proof0.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/outputs/matched/final-proof1.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/outputs/matched/final-proof2.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/outputs/matched/final-proof3.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/outputs/matched/final0.jsonl",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/outputs/matched/final1.jsonl",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/outputs/matched/final2.jsonl",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/outputs/matched/final3.jsonl",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/outputs/parent-conditional.safetensors",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/outputs/parent-marginal.safetensors",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/outputs/plain-conditional.safetensors",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/outputs/plain-marginal.safetensors",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/outputs/refresh0.jsonl",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/outputs/refresh1.jsonl",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/outputs/refresh2.jsonl",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/outputs/refresh3.jsonl",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/outputs/screen-done0.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/outputs/screen-done1.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/outputs/screen-done2.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/outputs/screen-done3.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/outputs/screen-model0.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/outputs/screen-model1.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/outputs/screen-model2.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/outputs/screen-model3.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/outputs/screen-proof0.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/outputs/screen-proof1.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/outputs/screen-proof2.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/outputs/screen-proof3.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/outputs/screen0.jsonl",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/outputs/screen1.jsonl",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/outputs/screen2.jsonl",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/outputs/screen3.jsonl",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/outputs/updates0.jsonl",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/outputs/updates1.jsonl",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/outputs/updates2.jsonl",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/outputs/updates3.jsonl",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/outputs/weighted-conditional.safetensors",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/outputs/weighted-marginal.safetensors",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/paired-analysis.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/paired_analysis.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/pilot.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/preflight.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/preflight.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/prepare.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/proposed_loss.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/refill_diagnostic.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/score.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/screen-audit.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/screen-job.txt",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/screen-missed-edits.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/screen-outputs.sha256",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/screen-scores.jsonl",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/screen-slurm.txt",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/screen-summary.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/screen.sbatch",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/shared.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/teacher.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/test_mask_head.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/test_score.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/train.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/verify.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/verify_control.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/weights.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/shared-sft-pilot-20261207/winner.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/tsp100-full-20261207/RUN.txt",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/tsp100-full-20261207/audit.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/tsp100-full-20261207/data/geometry-manifest.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/tsp100-full-20261207/data/language-manifest.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/tsp100-full-20261207/data/test.jsonl",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/tsp100-full-20261207/execution-status.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/tsp100-full-20261207/outputs/evaluation/summary.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/tsp100-full-20261207/outputs/selector/summary.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/tsp100-full-20261207/outputs/supervised/A/report.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/tsp100-full-20261207/outputs/supervised/B/report.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/tsp100-refill-probe-20261207/OUTPUTS.sha256",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/tsp100-refill-probe-20261207/RUN.txt",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/tsp100-refill-probe-20261207/SHA256SUMS",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/tsp100-refill-probe-20261207/bounds-summary.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/tsp100-refill-probe-20261207/bounds.cpp",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/tsp100-refill-probe-20261207/bounds.jsonl",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/tsp100-refill-probe-20261207/bounds.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/tsp100-refill-probe-20261207/compute-estimate.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/tsp100-refill-probe-20261207/compute-plan.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/tsp100-refill-probe-20261207/cost-notes.txt",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/tsp100-refill-probe-20261207/data/inputs.jsonl",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/tsp100-refill-probe-20261207/data/plan.jsonl",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/tsp100-refill-probe-20261207/data/qa.jsonl",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/tsp100-refill-probe-20261207/data/tsp-manifest.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/tsp100-refill-probe-20261207/data/tsp.jsonl",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/tsp100-refill-probe-20261207/decode.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/tsp100-refill-probe-20261207/diagnose.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/tsp100-refill-probe-20261207/diagnostics.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/tsp100-refill-probe-20261207/execution-status.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/tsp100-refill-probe-20261207/failure-timing.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/tsp100-refill-probe-20261207/failure_timing.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/tsp100-refill-probe-20261207/followup/OUTPUTS.sha256",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/tsp100-refill-probe-20261207/followup/SHA256SUMS",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/tsp100-refill-probe-20261207/followup/SHA256SUMS-1550422",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/tsp100-refill-probe-20261207/followup/compute-estimate.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/tsp100-refill-probe-20261207/followup/compute-plan.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/tsp100-refill-probe-20261207/followup/data/cases.jsonl",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/tsp100-refill-probe-20261207/followup/data/inputs.jsonl",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/tsp100-refill-probe-20261207/followup/data/plan.jsonl",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/tsp100-refill-probe-20261207/followup/decode.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/tsp100-refill-probe-20261207/followup/execution-status.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/tsp100-refill-probe-20261207/followup/job-1550422.sbatch",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/tsp100-refill-probe-20261207/followup/job.sbatch",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/tsp100-refill-probe-20261207/followup/logs/tsp100-small-1550422.out",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/tsp100-refill-probe-20261207/followup/logs/tsp100-small-1550437.out",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/tsp100-refill-probe-20261207/followup/outputs/done0.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/tsp100-refill-probe-20261207/followup/outputs/done1.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/tsp100-refill-probe-20261207/followup/outputs/done2.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/tsp100-refill-probe-20261207/followup/outputs/done3.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/tsp100-refill-probe-20261207/followup/outputs/proof0.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/tsp100-refill-probe-20261207/followup/outputs/proof1.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/tsp100-refill-probe-20261207/followup/outputs/proof2.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/tsp100-refill-probe-20261207/followup/outputs/proof3.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/tsp100-refill-probe-20261207/followup/outputs/rank0.jsonl",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/tsp100-refill-probe-20261207/followup/outputs/rank1.jsonl",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/tsp100-refill-probe-20261207/followup/outputs/rank2.jsonl",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/tsp100-refill-probe-20261207/followup/outputs/rank3.jsonl",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/tsp100-refill-probe-20261207/followup/preflight.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/tsp100-refill-probe-20261207/followup/prepare.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/tsp100-refill-probe-20261207/followup/probe.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/tsp100-refill-probe-20261207/followup/score.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/tsp100-refill-probe-20261207/followup/scores.jsonl",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/tsp100-refill-probe-20261207/followup/slurm-1550422.txt",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/tsp100-refill-probe-20261207/followup/slurm-accounting.txt",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/tsp100-refill-probe-20261207/followup/summary.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/tsp100-refill-probe-20261207/job.sbatch",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/tsp100-refill-probe-20261207/logs/tsp100-refill-1550419.out",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/tsp100-refill-probe-20261207/outputs/done0.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/tsp100-refill-probe-20261207/outputs/done1.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/tsp100-refill-probe-20261207/outputs/done2.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/tsp100-refill-probe-20261207/outputs/done3.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/tsp100-refill-probe-20261207/outputs/proof0.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/tsp100-refill-probe-20261207/outputs/proof1.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/tsp100-refill-probe-20261207/outputs/proof2.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/tsp100-refill-probe-20261207/outputs/proof3.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/tsp100-refill-probe-20261207/outputs/rank0.jsonl",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/tsp100-refill-probe-20261207/outputs/rank1.jsonl",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/tsp100-refill-probe-20261207/outputs/rank2.jsonl",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/tsp100-refill-probe-20261207/outputs/rank3.jsonl",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/tsp100-refill-probe-20261207/pair-choices.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/tsp100-refill-probe-20261207/pair_choices.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/tsp100-refill-probe-20261207/plan.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/tsp100-refill-probe-20261207/preflight.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/tsp100-refill-probe-20261207/prepare_qa.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/tsp100-refill-probe-20261207/prepare_tsp.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/tsp100-refill-probe-20261207/probe.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/tsp100-refill-probe-20261207/score.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/tsp100-refill-probe-20261207/scores.jsonl",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/tsp100-refill-probe-20261207/slurm-accounting.txt",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/tsp100-refill-probe-20261207/summary.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/DIAGNOSTICS.txt",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/DRAFT.sha256",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/OFFLINE.txt",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/RESULTS.txt",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/RESUME.sha256",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/TRAIN.sha256",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/analysis.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/bounded.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/cases.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/check_fit.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/check_newton_isolation.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/check_recovery_checkpoint.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/codec.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/collect.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/common.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/comparison-estimate.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/complete_recovery.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/config.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/crosscheck_optima.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/data/eval.jsonl",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/data/manifest.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/data/refs.jsonl",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/design.txt",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/diagnostics.jsonl",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/diagnostics.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/drafts.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/drafts.sbatch",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/eval-finish.sbatch",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/eval-retry.sbatch",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/eval.sbatch",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/evaluate.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/features.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/findings.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/finish.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/fit_head.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/fit_lora.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/forward.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/geometry.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/grade.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/labels.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/language.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/local_report.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/logs/grading-check.out",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/logs/guard-check.out",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/logs/numerical-reproduction.out",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/logs/rehearsal-1551423.out",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/logs/w50-drafts-1550803.out",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/logs/w50-eval-1551866.out",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/logs/w50-train-1550806.out",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/logs/w50-train-1551423.out",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/logs/w50-train-1551865.out",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/mask_head.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/metrics.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/observe.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/offline.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/outputs/A.safetensors",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/outputs/B.safetensors",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/outputs/adapter/adapter_config.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/outputs/adapter/adapter_model.safetensors",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/outputs/eval-A-proof0.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/outputs/eval-A-proof1.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/outputs/eval-A-proof2.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/outputs/eval-A-proof3.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/outputs/eval-B-proof0.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/outputs/eval-B-proof1.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/outputs/eval-B-proof2.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/outputs/eval-B-proof3.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/outputs/fit-verified.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/outputs/head-A-1551423.jsonl",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/outputs/head-A.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/outputs/head-B-1551865.jsonl",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/outputs/head-B.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/outputs/late-labels.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/outputs/lora-done.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/outputs/original-labels.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/outputs/refresh-labels.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/outputs/synthetic-labels.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/outputs/updates-1551423-0.jsonl",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/outputs/updates-1551423-1.jsonl",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/outputs/updates-1551423-2.jsonl",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/outputs/updates-1551423-3.jsonl",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/preflight.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/preflight.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/prepare.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/receipts/1550803.exit",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/receipts/1550806.exit",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/receipts/1551423.exit",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/receipts/1551865.exit",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/receipts/1551866.exit",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/receipts/evaluation.sha256",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/receipts/first-attempt.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/receipts/guard-tests.txt",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/receipts/head-path-check.txt",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/receipts/historical-analysis-check.txt",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/receipts/isolation-skill-tests.txt",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/receipts/lora-verified.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/receipts/newton-isolation/evidence.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/receipts/numerical-reproduction.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/receipts/offline-setup.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/receipts/offline-status.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/receipts/pretrain-check.txt",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/receipts/pretrain-correction.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/receipts/recovery-evidence.txt",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/receipts/recovery-regression.txt",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/receipts/second-attempt.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/receipts/status.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/receipts/synthetic-recovery/all-256-check.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/receipts/synthetic-recovery/verification.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/recover_synthetic.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/rehearsal/grading.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/rehearsal/verified.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/rehearse_eval.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/rehearse_grading.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/render_results.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/report_utils.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/reproduce_label_failure.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/resume-on-tested-node.sh",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/resume_newton_isolation.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/retrieve.sh",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/runtime_probe.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/scores.jsonl",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/scratch.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/shared.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/stream_status.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/submit-finish-b.sh",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/summary.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/teacher.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/test_diagnostics.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/test_head_path.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/test_replay.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/test_synthetic_recovery.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/test_training_path.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/tests.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/train-finish-b.sbatch",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/train-retry.sbatch",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/train.sbatch",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/verified.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/verify_resume.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/views.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "experiments/weighted-sft-50000-20261208/weights.py",
+      "reason": "supporting file retained locally"
+    },
+    {
       "path": "newton/README.md",
       "reason": "supporting file retained locally"
     },
@@ -6500,6 +10459,46 @@
     },
     {
       "path": "outputs/llada-tsp10-t256-s128-20261022-9ded8b/slurm-1458351.out",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "outputs/llada-tsp20-200k-passes-20261210/allocation.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "outputs/llada-tsp20-200k-passes-20261210/config.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "outputs/llada-tsp20-200k-passes-20261210/data/cases.jsonl",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "outputs/llada-tsp20-200k-passes-20261210/receipts/record-checks.txt",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "outputs/llada-tsp20-200k-passes-20261210/report.txt",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "outputs/llada-tsp20-200k-passes-20261210/results/answers.txt",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "outputs/llada-tsp20-200k-passes-20261210/results/by-graph.csv",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "outputs/llada-tsp20-200k-passes-20261210/results/summary.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "outputs/llada-tsp20-200k-passes-20261210/run.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "outputs/llada-tsp20-200k-passes-20261210/slurm-accounting.txt",
       "reason": "supporting file retained locally"
     },
     {
@@ -6592,6 +10591,70 @@
     },
     {
       "path": "outputs/llmcosolver-tsp20-comparison-20261024/run_baseline.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "outputs/newton-gpu-smoke-20261130-1537166/access.sbatch",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "outputs/newton-gpu-smoke-20261130-1537166/result.txt",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "plans/mis-llmcosolver-sft-500k-20261213/audit.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "plans/mis-llmcosolver-sft-500k-20261213/budget.py",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "plans/mis-llmcosolver-sft-500k-20261213/cost.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "plans/mis-llmcosolver-sft-500k-20261213/example.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "plans/mis-llmcosolver-sft-500k-20261213/plan.md",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "plans/mis-llmcosolver-sft-500k-20261213/scope.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "plans/mis-llmcosolver-sft-500k-20261213/timing.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "plans/mis-sft-12h-20261216/estimate.md",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "plans/mis-sft-12h-20261216/receipts/a6000-check.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "plans/mis-sft-12h-20261216/receipts/decision.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "plans/mis100-sft-500k-20261212/budget.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "plans/mis100-sft-500k-20261212/evidence.json",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "plans/mis100-sft-500k-20261212/plan.md",
+      "reason": "supporting file retained locally"
+    },
+    {
+      "path": "plans/moe-pass-rl-20261211/plan.md",
       "reason": "supporting file retained locally"
     }
   ]

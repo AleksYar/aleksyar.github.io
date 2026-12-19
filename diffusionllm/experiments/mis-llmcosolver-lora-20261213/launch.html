@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MIS bit strings · Training launch</title>
+<style>:root{--ink:#132e39;--soft:#465f68;--accent:#066f61;--pale:#eaf4f1;--line:#ccdbd9}
+*{box-sizing:border-box}
+html{scroll-padding-top:22px}
+body{margin:0;background:#f9fbfa;color:var(--ink);font:16px/1.59 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+.wrap{width:min(1060px,91%);margin:auto}
+header{background:white;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;font-size:17px;font-weight:720;text-decoration:none;color:var(--ink);letter-spacing:-.4px}
+.brand i{background:var(--accent);width:7px;height:7px;border-radius:2px;display:block;box-shadow:9px 0 var(--accent),0 9px var(--accent),9px 9px #a9cec5;transform:translateY(-4.5px);margin-right:19px}
+.bar{display:flex;align-items:center;justify-content:space-between;padding:16px 0;font-size:14px;color:var(--soft);gap:6px;flex-wrap:wrap}
+h1,h2{letter-spacing:-.039em;line-height:1.12;margin:0;text-wrap:balance;font-weight:680}
+h1{font-size:clamp(32px,4vw,47px);max-width:900px;margin:14px 0 20px}
+h2{font-size:clamp(23px,2.65vw,30px);margin-bottom:19px;display:flex;gap:12px;align-items:baseline}
+#intro{padding:42px 0 32px}
+.label,h2 small{font-size:12px;letter-spacing:.085em;text-transform:uppercase;font-weight:700;color:var(--accent)}
+#intro p{max-width:87ch;font-size:17px}
+#intro p+p{color:var(--soft)}
+strong{color:var(--ink);font-weight:660}
+a{color:var(--accent);text-underline-offset:3px;text-decoration-thickness:1px}
+dl{margin:27px 0 0;background:var(--pale);border-radius:13px;padding:22px 0;display:grid;grid-template-columns:1fr 1fr 1.16fr 1.34fr}
+dl>div{padding:0 22px}dl>div+div{border-left:1px solid #bdd9d2}dt{font-size:14px;color:var(--soft)}dd{font-size:clamp(21px,2.3vw,28px);letter-spacing:-.038em;color:var(--accent);font-weight:650;margin:2px 0 0;line-height:1.24}
+.reader{display:grid;grid-template-columns:170px minmax(0,1fr);gap:38px}
+nav{position:sticky;top:20px;display:flex;flex-direction:column;gap:5px;padding-top:12px}
+nav a{text-decoration:none;color:var(--soft);padding:8px 4px;font-size:15px}nav a:hover{color:var(--accent);text-decoration:underline}
+nav span{display:inline-block;font-size:12px;margin-right:12px;letter-spacing:.03em;font-weight:650;color:var(--accent)}
+.top{border-top:1px solid var(--line);margin-top:6px;font-size:14px}
+section{padding:30px 0 24px;border-top:1px solid var(--line)}
+section:last-of-type{padding-bottom:64px}
+p{margin:0 0 14px}li{margin-bottom:9px}ol{padding-left:23px}
+.table{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:11px;background:white}
+table{border-collapse:collapse;font-size:15px;line-height:1.45;width:100%}
+th,td{padding:11px 15px;text-align:left;vertical-align:top}
+td{border-top:1px solid #dde6e4}
+th{font-size:14px;font-weight:620;background:#ecf2f1}
+th:first-child,td:first-child{font-weight:550;min-width:114px}
+th[align=right],td[align=right]{text-align:right}
+#timing td:not(:first-child){white-space:nowrap}
+#timing tr:nth-child(5) td,#timing tr:nth-child(6) td{background:var(--pale)}
+#checks p:last-child{margin-top:24px;border-top:1px solid var(--line);padding-top:18px;font-size:14px}
+pre{border:1px solid var(--line);background:white;border-radius:10px;color:var(--accent);padding:14px;margin-block:16px;max-width:100%;overflow:auto;font-size:15px;line-height:1.8;letter-spacing:.035em}
+code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere}
+@media(max-width:850px){.reader{display:block}nav{flex-direction:row;flex-wrap:wrap;padding-top:0;margin:0 0 18px;gap:5px 15px}nav a{padding:3px 0;font-size:14px}.top{display:none}nav span{margin-right:6px}dl{grid-template-columns:1fr 1fr;row-gap:18px}dl>div:nth-child(3){border-left:none}#intro{padding:26px 0 22px}}
+@media(max-width:530px){.wrap{width:92%}.bar{font-size:12px}.brand{font-size:15px}.label{font-size:11px}.bar span{white-space:nowrap}#intro p,body{font-size:15px}dt{font-size:12px}dd{font-size:19px}dl{grid-template-columns:1fr 1.16fr}dl>div{padding:0 10px}h2{gap:7px}section{padding:25px 0 15px}pre{font-size:12px;letter-spacing:0;padding:10px}td,th{font-size:13px;padding:9px 7px;overflow-wrap:anywhere}td:first-child,th:first-child{min-width:60px}#timing td:not(:first-child){white-space:normal}}
+@media print{body{font-size:11pt;background:white}header,aside{display:none}.wrap{width:100%}.reader{display:block}section{border:none;padding:14px 0 0}h2,h1{break-after:avoid}dl,.table,pre,tr{break-inside:avoid}a{text-decoration:none}#intro{padding:12px 0}dl>div{padding:0 12px}td,th{padding:7px;font-size:10pt}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+article{max-width:900px}section:last-child{padding-bottom:56px}</style><style>.public-nav{display:flex;flex-wrap:wrap;gap:18px;padding:12px 20px;background:#eaf0e5;color:#245b42;font:12px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;border-bottom:1px solid #d6dfd2}.public-nav a{color:#245b42;text-decoration:none}.public-nav a:hover{text-decoration:underline}.local-artifact{color:#70756f!important;cursor:default}.local-artifact small{font-size:.8em;font-weight:400}body>.public-nav{position:relative;z-index:2}@media(min-width:651px){body:has(>.sidebar)>.public-nav{margin-left:224px}}@media(min-width:651px) and (max-width:1180px){body:has(>.sidebar)>.public-nav{margin-left:198px}}@media(min-width:651px) and (max-width:920px){body:has(>.sidebar)>.public-nav{margin-left:176px}}</style></head><body><nav class="public-nav" aria-label="Experiment library"><a href="../../index.html">← All experiments</a><a href="../../about.html">About these results</a></nav>
+<header><div class="wrap bar"><a class="brand" href="../../dashboard-simple.html"><i></i>DiffusionLLM</a><span>Launch receipt · Job 1596249</span></div></header>
+<main class="wrap"><div id="intro"><div class="label">Optimization verified · 13 December 2026, 20:53:33 Israel time</div>
+<h1>New LoRA on the MIS100 checkpoint</h1><p>Training began on three RTX PRO 6000 Blackwell Server GPUs on galileo5. Only the new LoRA changed. The previous generator stayed frozen. This page records the launch check and does not refresh automatically.</p>
+<dl><div><dt>Examples processed</dt><dd>2,288</dd></div><div><dt>Updates</dt><dd>143 / 31,250</dd></div><div><dt>Remasking calls</dt><dd>0</dd></div><div><dt>Timing test</dt><dd>0.640 s / step</dd></div></dl></div><article><section><h2>What changed</h2>
+<p>The 96 new Q/K/V LoRA tensors contain 12,582,912 trainable parameters. Their starting contribution was zero. First-pass logits and full 128-pass drafts matched the previous MIS100 checkpoint on separate graph, TSP and language examples. Both adapters ran on all three tasks. The saved remasking network was excluded.</p>
+<p>All 500,000 released graph and solution pairs passed the input checks. Each answer has one bit per vertex followed by a stop token. The only loss is cross-entropy on hidden reference tokens. The 300 public test graphs are reserved for the final checkpoint.</p>
+<p><a href="../../plans/mis-llmcosolver-sft-500k-20261213/plan.html">Design</a> · <span class="local-artifact" title="Retained in the research workspace; not included in this public export">Data validation <small>(local file)</small></span> · <span class="local-artifact" title="Retained in the research workspace; not included in this public export">First weight change <small>(local file)</small></span> · <span class="local-artifact" title="Retained in the research workspace; not included in this public export">Initial draft checks <small>(local file)</small></span> · <span class="local-artifact" title="Retained in the research workspace; not included in this public export">Start verification <small>(local file)</small></span></p></section>
+<section><h2>Timing and placement</h2><div class="table"><table><thead><tr><th>Microbatch limit</th><th>Mean update</th><th>Peak reserved</th><th>Longest batch</th></tr></thead><tbody><tr><td>3</td><td>0.672 s</td><td>48.5 GiB</td><td>1.56 s</td></tr><tr><td>6</td><td>0.640 s</td><td>65.8 GiB</td><td>1.67 s</td></tr></tbody></table></div>
+<p>Each test used 32 complete optimizer steps with a global batch of 16 on disjoint fixtures. The means cover 28 representative lengths. The longest sequence had 3,673 tokens. The selected limit of 6 supports a 5 + 5 + 6 split over the three GPUs.</p>
+<p>Allow 5 h 48 min to 6 h 45 min for optimization and 0 h 48 min to 0 h 57 min for 912 draft generations. The launch estimate for the end of evaluation is 03:42–04:54 Israel time on 14 December, excluding recovery.</p>
+<p>The GPU time budget includes all timing attempts. The planning estimate for the combined allocations is 7 h 03 min. The slower estimate of 9 h 10 min includes an hour for recovery. Final quality results were pending at this check.</p>
+<div class="table"><table><thead><tr><th>Job</th><th>Observed state</th><th>Use</th></tr></thead><tbody><tr><td>1596165</td><td>Cancelled before allocation</td><td>H200 request, 0 seconds</td></tr><tr><td>1596182</td><td>Failed during first update</td><td>CUDA memory access error, 258 seconds</td></tr><tr><td>1596205</td><td>Timing and reload passed</td><td>Gloo gradient sum, 197 seconds</td></tr><tr><td>1596249</td><td>Optimizing at last check</td><td>One epoch on the released data</td></tr></tbody></table></div>
+<p><span class="local-artifact" title="Retained in the research workspace; not included in this public export">Measured timings <small>(local file)</small></span> · <span class="local-artifact" title="Retained in the research workspace; not included in this public export">Placement <small>(local file)</small></span> · <span class="local-artifact" title="Retained in the research workspace; not included in this public export">Slurm accounting <small>(local file)</small></span> · <span class="local-artifact" title="Retained in the research workspace; not included in this public export">Resource request <small>(local file)</small></span></p></section></article></main></body></html>

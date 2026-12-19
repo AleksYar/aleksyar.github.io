@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qwen3-MDLM TSP100 and ordinary questions at 1,024 passes</title>
+<style>
+  :root {
+    color-scheme: light;
+    --ink: #172734;
+    --muted: #465c6b;
+    --line: #d7e1e7;
+    --paper: #fff;
+    --wash: #f3f7f9;
+    --accent: #145779;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; color: var(--ink); background: var(--wash); font: 1rem/1.6 system-ui, sans-serif; }
+  main { max-width: 72rem; margin: auto; padding: 2rem clamp(1rem, 4vw, 3rem) 4rem; }
+  header { padding: 0 0 1.25rem; }
+  h1, h2, h3 { line-height: 1.2; letter-spacing: -.02em; }
+  h1 { font-size: clamp(2rem, 5vw, 3.25rem); margin: .6rem 0; }
+  h2 { font-size: 1.6rem; margin: 0 0 .6rem; }
+  h3 { font-size: 1.12rem; margin: 1.4rem 0 .5rem; }
+  p { margin: .55rem 0 .9rem; max-width: 76ch; }
+  .meta { color: var(--muted); font-size: .92rem; }
+  .lead { font-size: 1.16rem; }
+  a { color: var(--accent); text-underline-offset: .18em; }
+  nav { display: flex; flex-wrap: wrap; gap: .6rem 1.2rem; margin-top: 1.25rem; }
+  section { background: var(--paper); border: 1px solid var(--line); border-radius: .75rem; margin: 1rem 0; padding: clamp(1rem, 3vw, 1.75rem); }
+  .table-scroll { overflow-x: auto; margin: 1rem 0; }
+  table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; line-height: 1.45; }
+  caption { text-align: left; font-weight: 650; padding: 0 0 .45rem; }
+  th, td { text-align: left; padding: .6rem .7rem; border-bottom: 1px solid var(--line); }
+  thead th { background: var(--wash); vertical-align: bottom; }
+  td { white-space: nowrap; }
+  tr:last-child td, tr:last-child th { border-bottom: 0; }
+  li + li { margin-top: .35rem; }
+  code { overflow-wrap: anywhere; }
+  .formula { padding: .65rem .85rem; background: var(--wash); overflow-wrap: anywhere; }
+  @media print {
+    body { background: white; }
+    main { padding: 0; }
+    section { border: 0; padding: .6rem 0; }
+    table { break-inside: avoid; }
+  }
+</style>
+<style>.public-nav{display:flex;flex-wrap:wrap;gap:18px;padding:12px 20px;background:#eaf0e5;color:#245b42;font:12px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;border-bottom:1px solid #d6dfd2}.public-nav a{color:#245b42;text-decoration:none}.public-nav a:hover{text-decoration:underline}.local-artifact{color:#70756f!important;cursor:default}.local-artifact small{font-size:.8em;font-weight:400}body>.public-nav{position:relative;z-index:2}@media(min-width:651px){body:has(>.sidebar)>.public-nav{margin-left:224px}}@media(min-width:651px) and (max-width:1180px){body:has(>.sidebar)>.public-nav{margin-left:198px}}@media(min-width:651px) and (max-width:920px){body:has(>.sidebar)>.public-nav{margin-left:176px}}</style></head>
+<body><nav class="public-nav" aria-label="Experiment library"><a href="../../index.html">← All experiments</a><a href="../../about.html">About these results</a></nav>
+<main>
+<header>
+  <a href="../../dashboard-simple.html">All experiments</a>
+  <h1>Qwen3-MDLM at 1,024 passes</h1>
+  <p class="meta">TSP100 and ordinary short answers · Completed 9 December 2026 · Newton</p>
+  <p class="lead"><strong>PPO ran to completion and improved partial TSP structure.</strong> Both checkpoints returned <strong>0 valid tours out of 100</strong>. The supervised head answered <strong>0/64</strong> ordinary questions correctly and the PPO head answered <strong>1/64</strong>. The run missed the goal of solving both tasks with the same model.</p>
+  <nav aria-label="Report sections">
+    <a href="#results">Held-out results</a>
+    <a href="#training">Architecture and SFT</a>
+    <a href="#ppo">PPO training</a>
+    <a href="#diagnosis">Failure analysis</a>
+    <a href="#runtime">Runtime</a>
+    <a href="#evidence">Saved evidence</a>
+  </nav>
+</header>
+
+<section id="results">
+  <h2>Held-out results</h2>
+  <p>Both checkpoints answered the same 100 Euclidean TSP100 instances and 64 ordinary short-answer questions. A correctly formatted tour lists two city identifiers per row in the prescribed layout. A valid tour also requires reciprocal degree-two connections that form one cycle through all 100 cities. With zero valid tours, the optimality gap is undefined for both checkpoints.</p>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Final evaluation scores">
+    <table>
+      <caption>Final scores at pass 1,024</caption>
+      <thead><tr><th scope="col">Metric</th><th scope="col">Supervised head</th><th scope="col">PPO head</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Correct TSP format</th><td>93/100</td><td>92/100</td></tr>
+        <tr><th scope="row">Valid Hamiltonian tours</th><td>0/100</td><td>0/100</td></tr>
+        <tr><th scope="row">Within 5% of optimum</th><td>0/100</td><td>0/100</td></tr>
+        <tr><th scope="row">Within 10% of optimum</th><td>0/100</td><td>0/100</td></tr>
+        <tr><th scope="row">Mean gap on valid tours</th><td>Undefined</td><td>Undefined</td></tr>
+        <tr><th scope="row">Correct ordinary answers</th><td>0/64</td><td>1/64</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Evaluation across saved pass counts">
+    <table>
+      <caption>Saved pass counts. Each pair shows supervised / PPO.</caption>
+      <thead><tr><th scope="col">Qwen passes</th><th scope="col">TSP format out of 100</th><th scope="col">Valid tours out of 100</th><th scope="col">Median graph components</th><th scope="col">Correct questions out of 64</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">16</th><td>93 / 93</td><td>0 / 0</td><td>17 / 17</td><td>0 / 0</td></tr>
+        <tr><th scope="row">64</th><td>93 / 92</td><td>0 / 0</td><td>15 / 13</td><td>0 / 1</td></tr>
+        <tr><th scope="row">256</th><td>93 / 92</td><td>0 / 0</td><td>15 / 12</td><td>0 / 1</td></tr>
+        <tr><th scope="row">512</th><td>93 / 92</td><td>0 / 0</td><td>15 / 12</td><td>0 / 1</td></tr>
+        <tr><th scope="row">768</th><td>93 / 92</td><td>0 / 0</td><td>15 / 12</td><td>0 / 1</td></tr>
+        <tr><th scope="row">1,024</th><td>93 / 92</td><td>0 / 0</td><td>15 / 12</td><td>0 / 1</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>The pass-16 drafts matched token for token on all 164 prompts. Among the 92 final TSP outputs with correct format under both heads, PPO reduced missing reciprocal neighbor entries on <strong>87/92</strong> and the number of graph components on <strong>79/92</strong>. The medians moved from 22 to 16 missing entries and from 15 to 12 components. The best PPO output still had five components at the saved pass counts. A topology check that ignores layout errors also found zero tours. <span class="local-artifact" title="Retained in the research workspace; not included in this public export">Paired evaluation <small>(local file)</small></span></p>
+</section>
+
+<section id="training">
+  <h2>Architecture and supervised training</h2>
+  <h3>Shared generation</h3>
+  <p>The base model was <code>dllm-hub/Qwen3-0.6B-diffusion-mdlm-v0.1</code>, pinned to <code>c8d24a3f4adaeef46881b450e1bf7d1005203bd7</code>. TSP prompts used numeric coordinates and single-token alphabetic city identifiers. Both tasks used an unmasked text prompt and a 601-token answer canvas. Qwen filled the first draft in 16 passes, using confidence to choose which positions to reveal.</p>
+  <p>A single 74,864-parameter Transformer head selected the tokens to remask. It used Qwen hidden states, token confidence, answer position, and revision index. The score for the next selection depended on positions already chosen in that revision. Each of 63 revisions used one Qwen inspection pass and 15 Qwen refill passes. The head selected 15 distinct positions each time, and Qwen wrote one replacement per refill pass. Evaluation used greedy selection and refill. Solvers supplied training labels and scoring references. Raw model answers went directly to the scorer.</p>
+  <p>Within each checkpoint, both tasks used the same LoRA adapter, the same active head, and the same decoder. Production traces covered four TSP and four ordinary-question batches per checkpoint. Each trace recorded 1,024 Qwen calls and 63 calls to the shared head and both of its Transformer blocks. <span class="local-artifact" title="Retained in the research workspace; not included in this public export">Shared decoder <small>(local file)</small></span></p>
+
+  <h3>Weighted SFT</h3>
+  <p>The training set contained 37,500 fresh graphs, with 256 separate development graphs. Each training graph supplied four views per epoch. They covered construction from a fully or partially masked answer, a shorter-tour edge exchange, repair of a split tour, and partial-edit or retention practice. The 37,756 label sets included 37,117 based on accepted LKH exchanges and 639 built from a verified nearest-neighbor and 2-opt fallback. Teacher lengths used for training were heuristic references.</p>
+  <p>Rank-64 LoRA updated Qwen’s query, key, and value projections, with 12,845,056 trainable parameters. Weighted cross-entropy assigned weight 4 to designated edit positions and weight 1 to other masked positions, normalized within each example. The run completed 10 epochs of 150,000 examples at batch 8, totaling 187,500 optimizer updates. The schedule used a peak learning rate of 10<sup>−5</sup> and 1,875 warmup updates. Training examples were TSP only. <span class="local-artifact" title="Retained in the research workspace; not included in this public export">Run configuration <small>(local file)</small></span> · <span class="local-artifact" title="Retained in the research workspace; not included in this public export">Verified dataset <small>(local file)</small></span></p>
+
+  <h3>Supervised masking head</h3>
+  <p>The shared head trained for 2,000 updates on 8,192 teacher states. Its supervision preferred the remaining positions in a known edit group, then eligible filler positions. The planned 4,000-update refresh received zero eligible examples from the model’s own drafts. The supervised evaluation therefore used the teacher-trained head. <span class="local-artifact" title="Retained in the research workspace; not included in this public export">Head training receipt <small>(local file)</small></span> · <span class="local-artifact" title="Retained in the research workspace; not included in this public export">Refresh receipt <small>(local file)</small></span></p>
+</section>
+
+<section id="ppo">
+  <h2>What PPO trained</h2>
+  <p>Job <code>1552322</code> completed all eight PPO rounds. It trained the shared masking head with Qwen and its SFT adapter frozen. Each group sampled four ordered masks without replacement. The rollout used the same greedy Qwen refill as evaluation. Each PPO update recomputed the joint log probability of all 15 mask picks and used a clipped probability ratio with a leave-one-out group advantage.</p>
+  <p class="formula">Reward = utility after the rollout − utility at its starting state. A valid tour earned 2 + tanh((1 − tour length / reference length) / 0.20). An invalid answer earned the negative of a defect score weighted 0.35 for malformed tokens, 0.35 for missing reciprocal entries, and 0.30 for extra components. Each term was normalized by its maximum. The advantage compared each proposal’s reward with the mean of the other three.</p>
+  <p>PPO completed <strong>4,096 rollout groups</strong>, <strong>16,384 candidate trajectories</strong> and <strong>2,048 optimizer updates</strong>. Rewards varied among proposals in 3,835 groups. All eight rounds changed the head weights. Another 64 full 1,024-pass rollouts supplied fresh starting states. Zero of their 4,096 saved states formed a valid tour.</p>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="PPO sampled reward outcomes">
+    <table>
+      <caption>Reward by rollout length</caption>
+      <thead><tr><th scope="col">Revisions per proposal</th><th scope="col">Groups</th><th scope="col">Proposals</th><th scope="col">Positive</th><th scope="col">Unchanged</th><th scope="col">Negative</th><th scope="col">Mean reward</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">1</th><td>3,584</td><td>14,336</td><td>7,274</td><td>5,555</td><td>1,507</td><td>+0.00399</td></tr>
+        <tr><th scope="row">3</th><td>512</td><td>2,048</td><td>1,557</td><td>296</td><td>195</td><td>+0.00951</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>The largest reward was +0.05877. A move from an invalid answer to a valid tour would earn more than 1 under this reward. The sampled PPO candidates therefore supplied credit for reducing defects and zero examples of a successful repair to validity. <span class="local-artifact" title="Retained in the research workspace; not included in this public export">PPO implementation <small>(local file)</small></span> · <span class="local-artifact" title="Retained in the research workspace; not included in this public export">Final PPO receipt <small>(local file)</small></span></p>
+</section>
+
+<section id="diagnosis">
+  <h2>Why the run missed the quality goal</h2>
+  <h3>Model drafts differed from the supervised repair examples</h3>
+  <p>The refresh collected 2,048 initial drafts, 128 trajectories through 256 passes and 80 trajectories through 1,024 passes. After removing consecutive repeats within each trajectory, it examined 2,996 answer states. All 2,996 had missing reciprocal entries, including 2,591 that passed the layout check. Their median was 26 missing entries and 16 connected components. The chosen teacher tour differed at a median of 67 token positions after allowing swaps within neighbor pairs. The closest such comparison still differed at 26 positions.</p>
+  <p>The refresh rule could use a reference tour within 15 edits, improve a valid cycle, or merge two fully reciprocal subtours. The observed drafts missed all three cases. This describes the implemented target search. For 622 states there was also a direct lower bound. Each altered neighbor token can add at most one reciprocal edge, which fills two missing neighbor entries. Those 622 states had more than 30 missing entries, so one 15-token revision could not make them valid. <span class="local-artifact" title="Retained in the research workspace; not included in this public export">Refresh target rules <small>(local file)</small></span></p>
+
+  <h3>Correct masks helped on seeded states and sometimes damaged valid tours</h3>
+  <p>A separate development diagnostic tested one revision with 15 holes on 128 seeded TSP states. Half started as valid tours with a known shorter exchange and half started as two clean subtours. The known-edit control forced every teacher edit into the mask. Qwen still chose all replacement tokens.</p>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Seeded masking controls">
+    <table>
+      <caption>One-revision controls on seeded development states</caption>
+      <thead><tr><th scope="col">Mask selection</th><th scope="col">Kept a valid tour</th><th scope="col">Produced a shorter valid tour</th><th scope="col">Repaired two subtours</th><th scope="col">Included every required edit</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Uniform random</th><td>64/64</td><td>0/64</td><td>0/64</td><td>0/128</td></tr>
+        <tr><th scope="row">Supervised head</th><td>47/64</td><td>13/64</td><td>36/64</td><td>32/128</td></tr>
+        <tr><th scope="row">Known teacher edits</th><td>45/64</td><td>37/64</td><td>64/64</td><td>128/128</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>The learned selector covered about half of the required positions on average. Correctly placed masks let Qwen repair all 64 clean subtour cases. Even with all required edits masked, Qwen damaged 19 of 64 initially valid tours. The seeded diagnostic identifies errors in both mask selection and token reconstruction.</p>
+
+  <h3>Most useful changes came early in the schedule</h3>
+  <p>Between passes 16 and 64, PPO changed the tokens on all 100 TSP answers, with a median of 10 changed tokens. Between 64 and 256, it changed 61 answers. Only one answer differed across each pair of successive saved PPO checkpoints after pass 256. The recorded masks at five saved revisions covered a median of 16 distinct slots per TSP answer for the supervised head and 19.5 for PPO, out of 75 mask selections. This measures repeated selection at the saved revisions. Intermediate revisions could change tokens and later restore them.</p>
+
+  <h3>Ordinary answers already failed in the first draft</h3>
+  <p>The shared pass-16 draft scored 0/64 on ordinary questions before any head revision. At pass 1,024, 61 of 64 ordinary answers in each arm lacked a recognized end token in the 601-token canvas. Scoring only the first line would give 3/64 for both arms. Some answers began correctly and repeated the response, such as <code>Bay</code> on the ferry question. Others began with a wrong or incomplete result, such as <code>87-3</code> for a calculation whose correct answer was <code>45</code>. Attributing these errors to the base model, TSP-only SFT, or the shared answer canvas would require a matched base-checkpoint control. <span class="local-artifact" title="Retained in the research workspace; not included in this public export">Supervised case scores <small>(local file)</small></span> · <span class="local-artifact" title="Retained in the research workspace; not included in this public export">PPO case scores <small>(local file)</small></span></p>
+</section>
+
+<section id="runtime">
+  <h2>Runtime and execution</h2>
+  <p>All five production jobs ran on four RTX PRO 6000 GPUs on Newton node <code>nlp-pro6000-1</code> and exited successfully. The last evaluation completed at 08:46:12 Israel time on 9 December. </p>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Measured Slurm times and scheduled limits">
+    <table>
+      <caption>Production allocations</caption>
+      <thead><tr><th scope="col">Stage</th><th scope="col">Slurm job</th><th scope="col">Elapsed</th><th scope="col">Limit</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Weighted SFT</th><td>1552319</td><td>4:34:36</td><td>5:35:00</td></tr>
+        <tr><th scope="row">Shared-head fit and refresh search</th><td>1552320</td><td>0:11:57</td><td>0:55:00</td></tr>
+        <tr><th scope="row">Supervised evaluation</th><td>1552321</td><td>0:10:23</td><td>0:20:00</td></tr>
+        <tr><th scope="row">PPO and oracle diagnostic</th><td>1552322</td><td>0:31:06</td><td>1:50:00</td></tr>
+        <tr><th scope="row">PPO evaluation</th><td>1552323</td><td>0:10:22</td><td>0:20:00</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Production allocations totaled <strong>5 h 38 min 24 s</strong> of elapsed compute, or <strong>22.56 GPU-hours</strong>. Both evaluations totaled <strong>20 min 45 s</strong>. Adding 21 min 57 s of fixed-data preparation and 10 min 12 s of pilots and rehearsals gives <strong>6 h 10 min 33 s</strong> of summed active stage time, excluding queueing. SFT processed about 91 examples per second. The median two-prompt evaluation batch took about 31.7 seconds for TSP and 24.0 seconds for ordinary questions.</p>
+  <p>Darwin rejected the CPU allocation, so the fixed inputs were generated locally, checked and transferred to Newton. The first GPU rehearsal stopped on an import error after 18 seconds. The corrected run verified checkpoint restart and that both tasks used the full model. A later rehearsal verified that a rejected PPO rollout left independent records intact through retry. <span class="local-artifact" title="Retained in the research workspace; not included in this public export">Slurm accounting <small>(local file)</small></span> · <span class="local-artifact" title="Retained in the research workspace; not included in this public export">Budget and rehearsals <small>(local file)</small></span></p>
+</section>
+
+<section id="evidence">
+  <h2>Saved evidence</h2>
+  <p>Both final evaluation summaries were checked against the hashes of their 82 raw answer batches and the 164 case IDs. The TSP scores were recomputed from the saved tokens at all six pass counts. The adapter and head artifacts remain on Newton.</p>
+  <ul>
+    <li><span class="local-artifact" title="Retained in the research workspace; not included in this public export">Paired evaluation summary <small>(local file)</small></span></li>
+    <li><span class="local-artifact" title="Retained in the research workspace; not included in this public export">Supervised evaluation with per-case scores and trace hashes <small>(local file)</small></span></li>
+    <li><span class="local-artifact" title="Retained in the research workspace; not included in this public export">PPO evaluation with per-case scores and trace hashes <small>(local file)</small></span></li>
+    <li><span class="local-artifact" title="Retained in the research workspace; not included in this public export">SFT completion receipt <small>(local file)</small></span> and <span class="local-artifact" title="Retained in the research workspace; not included in this public export">PPO completion receipt <small>(local file)</small></span></li>
+    <li><span class="local-artifact" title="Retained in the research workspace; not included in this public export">PPO and recovery rehearsal receipt <small>(local file)</small></span></li>
+    <li><span class="local-artifact" title="Retained in the research workspace; not included in this public export">Recomputed masking, reward and topology diagnostics <small>(local file)</small></span></li>
+  </ul>
+</section>
+</main>
+</body>
+</html>

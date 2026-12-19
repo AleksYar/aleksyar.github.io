@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qwen3-MDLM · First SFT epoch versus epoch ten</title>
+<style>
+:root { color-scheme:light; color:#172734; background:#f3f7f9; }
+body { margin:0; font:1rem/1.55 system-ui,sans-serif; }
+main { max-width:68rem; margin:auto; padding:2rem clamp(1rem,4vw,3rem) 4rem; }
+h1,h2 { line-height:1.2; letter-spacing:-.02em; }
+h1 { font-size:clamp(1.9rem,5vw,3rem); }
+h2 { margin:0 0 .6rem; }
+p { max-width:78ch; }
+a { color:#145779; text-underline-offset:.18em; }
+section { padding:1.25rem; margin:1rem 0; background:white; border:1px solid #d7e1e7; border-radius:.75rem; }
+.scroll { overflow-x:auto; margin:1rem 0; }
+table { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; }
+th,td { text-align:left; padding:.55rem .65rem; border-bottom:1px solid #d7e1e7; }
+thead th { background:#f3f7f9; }
+caption { font-weight:650; text-align:left; padding:0 0 .5rem; }
+.meta { color:#465c6b; }
+</style>
+<style>.public-nav{display:flex;flex-wrap:wrap;gap:18px;padding:12px 20px;background:#eaf0e5;color:#245b42;font:12px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;border-bottom:1px solid #d6dfd2}.public-nav a{color:#245b42;text-decoration:none}.public-nav a:hover{text-decoration:underline}.local-artifact{color:#70756f!important;cursor:default}.local-artifact small{font-size:.8em;font-weight:400}body>.public-nav{position:relative;z-index:2}@media(min-width:651px){body:has(>.sidebar)>.public-nav{margin-left:224px}}@media(min-width:651px) and (max-width:1180px){body:has(>.sidebar)>.public-nav{margin-left:198px}}@media(min-width:651px) and (max-width:920px){body:has(>.sidebar)>.public-nav{margin-left:176px}}</style></head>
+<body><nav class="public-nav" aria-label="Experiment library"><a href="../../index.html">← All experiments</a><a href="../../about.html">About these results</a></nav>
+<main>
+<a href="../../dashboard-simple.html">All experiments</a>
+<h1>Qwen3-MDLM after one SFT epoch</h1>
+<p class="meta">Matched comparison with epoch ten · 9 December 2026</p>
+<p><strong>Correct TSP format rose from 5/100 at epoch one to 93/100 at epoch ten. Valid tours were 0/100 and 0/100. Ordinary answers were 1/64 and 0/64 with the same active head.</strong></p>
+
+<section>
+<h2>Held-out results</h2>
+<div class="scroll" tabindex="0" role="region" aria-label="Final scores">
+<table>
+<caption>1,024 Qwen passes per answer</caption>
+<thead><tr><th scope="col">Metric</th><th scope="col">Epoch one</th><th scope="col">Epoch ten</th></tr></thead>
+<tbody><tr><th scope="row">Correct TSP format</th><td>5/100</td><td>93/100</td></tr><tr><th scope="row">Valid tours</th><td>0/100</td><td>0/100</td></tr><tr><th scope="row">Within 5% of optimum</th><td>0/100</td><td>0/100</td></tr><tr><th scope="row">Within 10% of optimum</th><td>0/100</td><td>0/100</td></tr><tr><th scope="row">Correct ordinary answers</th><td>1/64</td><td>0/64</td></tr><tr><th scope="row">Mean gap among valid tours</th><td>Undefined</td><td>Undefined</td></tr></tbody>
+</table>
+</div>
+<p>Epoch one’s pass-16 draft had 5/100 correctly formatted answers, 0/100 valid tours, and 0/64 correct ordinary answers. Epoch ten’s draft scored 93/100, 0/100 and 0/64 on those measures. These are snapshots from the start of the same full decoder, before its first remasking revision.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Saved generation pass counts">
+<table>
+<caption>Epoch one / epoch ten at each saved pass count</caption>
+<thead><tr><th scope="col">Passes</th><th scope="col">TSP format out of 100</th><th scope="col">Valid tours out of 100</th><th scope="col">Ordinary answers out of 64</th></tr></thead>
+<tbody><tr><th scope="row">16</th><td>5 / 93</td><td>0 / 0</td><td>0 / 0</td></tr><tr><th scope="row">64</th><td>5 / 93</td><td>0 / 0</td><td>1 / 0</td></tr><tr><th scope="row">256</th><td>5 / 93</td><td>0 / 0</td><td>1 / 0</td></tr><tr><th scope="row">512</th><td>5 / 93</td><td>0 / 0</td><td>1 / 0</td></tr><tr><th scope="row">768</th><td>5 / 93</td><td>0 / 0</td><td>1 / 0</td></tr><tr><th scope="row">1,024</th><td>5 / 93</td><td>0 / 0</td><td>1 / 0</td></tr></tbody>
+</table>
+</div>
+<div class="scroll" tabindex="0" role="region" aria-label="Paired outcomes">
+<table>
+<caption>Individual cases that succeeded in only one checkpoint at pass 1,024</caption>
+<thead><tr><th scope="col">Success criterion</th><th scope="col">Epoch one only</th><th scope="col">Epoch ten only</th></tr></thead>
+<tbody><tr><th scope="row">Valid tour</th><td>0/100</td><td>0/100</td></tr><tr><th scope="row">Correct format</th><td>0/100</td><td>88/100</td></tr><tr><th scope="row">Correct ordinary answer</th><td>1/64</td><td>0/64</td></tr></tbody>
+</table>
+</div>
+<div class="scroll" tabindex="0" role="region" aria-label="Matched structural defects">
+<table>
+<caption>Structural defects among final outputs formatted correctly by both checkpoints</caption>
+<thead><tr><th scope="col">Defect</th><th scope="col">Matched cases</th><th scope="col">Epoch one median</th><th scope="col">Epoch ten median</th><th scope="col">Epoch one lower / tied / higher</th></tr></thead>
+<tbody><tr><th scope="row">Missing reciprocal neighbor entries</th><td>5</td><td>48</td><td>22</td><td>0 / 0 / 5</td></tr><tr><th scope="row">Graph components</th><td>5</td><td>28</td><td>15</td><td>0 / 0 / 5</td></tr></tbody>
+</table>
+</div>
+</section>
+
+<section>
+<h2>What the comparison holds fixed</h2>
+<p>The run replayed the first 18,750 synchronized updates of the original weighted SFT recipe, using 150,000 examples from 37,500 graphs, the original seed and global batch of eight. It retained the original 187,500-update learning-rate schedule and saved the adapter at the end of epoch one. The LoRA uses rank 64 on Qwen’s query, key and value projections.</p>
+<p>Both checkpoints used the same 100 TSP100 instances, 64 ordinary questions, and shared supervised masking head. The shared head was originally fitted using epoch-ten features and remained frozen in this comparison. The final scores measure the adapter change under that head. Pass 16 offers a comparison before the first remasking decision. This run trained the LoRA with SFT only.</p>
+<p>Each decoder used 16 draft passes and 63 revisions of 16 passes, selecting 15 answer tokens per revision. All replacement tokens came from Qwen. The final raw answers were evaluated with strict format and Hamiltonian validity checks, and with the existing short-answer scorer. Raw batches and active-module traces were verified for both checkpoints.</p>
+</section>
+
+<section>
+<h2>Measured runtime</h2>
+<p>Four RTX PRO 6000 GPUs completed SFT in 37 min 10 s across training allocations. The final SFT job was <code>1554878</code> on <code>galileo5</code>. The four evaluation workers ran in <code>1554880</code> on bruno5, <code>1554881</code> on galileo5 and completed in 14 min 40 s from the first evaluation start. Training allocations plus the evaluation span totaled 51 min 50 s.</p>
+<p>Slurm preempted job <code>1553387</code> on bruno5. The replacement resumed the verified checkpoint at update 13,125. The restart allocation took 16 min 30 s. It used Gloo to sum FP32 gradients while keeping model computation on the GPUs. The successful host passed the exact-stop, checkpoint restart, and shared evaluation checks. Euler’s stalled diagnostic rehearsal was stopped before an optimizer update.</p>
+</section>
+
+<section>
+<h2>Saved evidence</h2>
+<ul>
+<li><span class="local-artifact" title="Retained in the research workspace; not included in this public export">Verified paired results at all saved pass counts <small>(local file)</small></span></li>
+<li><span class="local-artifact" title="Retained in the research workspace; not included in this public export">Epoch-one scores and trace hashes <small>(local file)</small></span></li>
+<li><a href="../qwen3-mdlm-tsp100-1024-20261209/report.html">Epoch-ten experiment report</a></li>
+<li><span class="local-artifact" title="Retained in the research workspace; not included in this public export">Saved adapter and optimizer-update receipt <small>(local file)</small></span></li>
+<li><span class="local-artifact" title="Retained in the research workspace; not included in this public export">Shared generation and restart rehearsal <small>(local file)</small></span></li>
+<li><span class="local-artifact" title="Retained in the research workspace; not included in this public export">Slurm accounting for every attempt <small>(local file)</small></span></li>
+</ul>
+</section>
+</main>
+</body>
+</html>

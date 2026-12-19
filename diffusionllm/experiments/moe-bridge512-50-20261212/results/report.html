@@ -1,0 +1,276 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TSP100 · 54 rounds of paired masks</title>
+<style>
+:root{font:16px/1.55 system-ui,-apple-system,sans-serif;color:#183338;background:#f7f9f8;font-variant-numeric:tabular-nums;--deep:#104b44;--accent:#057862;--rule:#d3dfdc}
+*{box-sizing:border-box}body{max-width:1110px;margin:auto;padding:26px 4% 45px}nav,footer,.split,.controls,.numbers,.legend{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center}nav,.split,footer{justify-content:space-between}nav{font-size:14px;color:#486461;padding-bottom:19px}
+a{color:#006758;text-underline-offset:3px}a:hover{color:#af481c}header{border-top:5px solid var(--deep);padding:25px 0}h1,h2,h3{color:var(--deep);line-height:1.12;letter-spacing:-.036em;margin:0 0 15px}h1{font-size:clamp(33px,4.8vw,52px);max-width:850px}h2{font-size:clamp(24px,3vw,30px)}h3{font-size:20px}p{margin:.8rem 0;max-width:84ch}.eyebrow{font-weight:650;font-size:12px;color:#43615f;letter-spacing:.09em;text-transform:uppercase;margin-bottom:11px}.numbers{gap:22px 4%;margin:26px 0}.numbers div{min-width:120px;font-size:14px;color:#465f61}.numbers b{display:block;font-size:32px;letter-spacing:-.04em;line-height:1.25;color:var(--deep)}.primary{display:inline-block;background:var(--deep);color:white;text-decoration:none;font-weight:600;padding:11px 19px;border-radius:9px}.primary:hover{background:#006758;color:white}
+section,footer{padding:25px 0;border-top:1px solid var(--rule)}.table{overflow:auto;margin:14px 0 10px;max-height:510px}table{border-collapse:separate;border-spacing:0;width:100%;white-space:nowrap;font-size:14px}th,td{padding:9px 10px;text-align:right;border-bottom:1px solid var(--rule)}th:first-child{text-align:left}th{font-weight:570}thead th{font-size:13px;position:sticky;top:0;background:#e9efed;color:#37504e;z-index:1}.key,.panel{background:#e3f2eb;color:#084c40}.key{font-weight:660}.panel{padding:16px 20px;border-radius:10px;margin:18px 0}.panel p{margin:4px 0}.small,small,footer{font-size:14px;color:#526967}select{padding:8px;border:1px solid #9eb5b2;border-radius:7px;background:white;color:var(--deep);font:inherit}input[type=range]{accent-color:var(--accent);width:100%;margin:0;cursor:pointer}canvas{display:block;width:100%;height:193px;touch-action:pan-y}.legend{font-size:14px}.legend i{display:inline-block;background:var(--accent);width:17px;height:4px;border-radius:8px;vertical-align:middle;margin-right:6px}.blue i{background:#4669ac}.chart{background:white;border:1px solid var(--rule);border-radius:12px;padding:15px;margin-top:15px}.axis{margin:0 25px 0 34px}.axis>div{display:flex;justify-content:space-between;color:#576b72;font-size:12px}.readout{font-weight:620;margin:8px 0 0;color:var(--deep)}.muted{color:#526967}.table tr[data-status=open]{color:#96391b;background:#fff2e7}details{margin-top:16px}summary{cursor:pointer;font-weight:620;color:var(--deep)}
+@media(max-width:660px){body{padding-top:15px}.numbers{display:grid;grid-template-columns:1fr 1fr}.numbers b{font-size:27px}.chart{padding:10px}.controls{gap:12px}.panel{padding:13px}.split h2{margin-bottom:5px}.legend{gap:4px 12px}nav{font-size:13px}}
+</style><style>.public-nav{display:flex;flex-wrap:wrap;gap:18px;padding:12px 20px;background:#eaf0e5;color:#245b42;font:12px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;border-bottom:1px solid #d6dfd2}.public-nav a{color:#245b42;text-decoration:none}.public-nav a:hover{text-decoration:underline}.local-artifact{color:#70756f!important;cursor:default}.local-artifact small{font-size:.8em;font-weight:400}body>.public-nav{position:relative;z-index:2}@media(min-width:651px){body:has(>.sidebar)>.public-nav{margin-left:224px}}@media(min-width:651px) and (max-width:1180px){body:has(>.sidebar)>.public-nav{margin-left:198px}}@media(min-width:651px) and (max-width:920px){body:has(>.sidebar)>.public-nav{margin-left:176px}}</style></head><body><nav class="public-nav" aria-label="Experiment library"><a href="../../../index.html">← All experiments</a><a href="../../../about.html">About these results</a></nav>
+<nav><span>DiffusionLLM &nbsp; / &nbsp; TSP100 &nbsp; / &nbsp; 12 Dec 2026</span><span><a href="#hardware">GPU timings</a> &nbsp; · &nbsp; <a href="../../../dashboard-simple.html">Dashboard</a></span></nav>
+<header>
+<div class="eyebrow">Specialized TSP experiment &nbsp; · &nbsp; Frozen LLaDA MoE</div>
+<h1>Smaller masks yielded 48 valid tours in 50 attempts</h1>
+<p>The earlier run produced 37 valid tours. This run kept all 37 graphs valid and shortened 36 of their tours. On that shared set the mean gap fell from 9.47% to 3.92%. Two graphs still end in disconnected cycles.</p>
+<div class="numbers"><div><b>48 / 50</b>Valid tours</div><div><b>4.05%</b>Mean gap on 48 valid tours</div><div><b>32 / 50</b>Within 5% of optimal</div><div><b>2 / 50</b>Within 1% of optimal</div></div>
+<div class="controls"><a class="primary" href="remasking.html">Pick a graph and replay passes →</a><a href="#graphs">Compare all 50</a><a href="../../moe-mask512-50-20261212/results/diagnosis.html">Why cycles form</a></div>
+</header>
+<section><h2>What changed over 512 passes</h2>
+<p>Every graph starts with the same draft from 200 passes as before. Each of 54 rounds erases both directions of two to five edges. The selector looks for short ways to connect different cycles, then for ways to shorten the tour. It avoids repeating a set of cuts. LLaDA chooses each replacement, one token per pass.</p>
+<div class="chart">
+<div class="split"><div class="legend"><span><i></i>Valid tours</span><span class="blue"><i></i>Within 5%</span></div><strong id="clock"></strong></div>
+<canvas id="trend" aria-label="Cumulative valid and within-five-percent tour counts by completed round"></canvas>
+<div class="axis"><input id="round" type="range" min="0" max="54" value="54" aria-label="Inspect retained answers by completed round"><div><span>Draft</span><span>Round 54</span></div></div>
+<div class="readout" id="readout" aria-live="polite"></div></div>
+<p>The run accepted 639 of 2,700 proposals. In 1,535 proposals the model returned the same edge set. Retaining the best answer matters. Only 38 final proposals were valid. The selector kept a complete reciprocal answer with fewer cycles, breaking ties by length. Once a tour was valid, only a shorter valid tour could replace it.</p>
+<div class="table"><table><thead><tr><th>Method</th><th>Valid</th><th>≤10%</th><th>≤5%</th><th>≤1%</th><th>Optimal</th><th>Mean gap</th><th>Median gap</th></tr></thead><tbody><tr><th>Original draft · 200 passes</th><td>4</td><td>0</td><td>0</td><td>0</td><td>0</td><td>20.44%</td><td>19.36%</td></tr><tr><th>Prior learned selector · 233</th><td>4</td><td>0</td><td>0</td><td>0</td><td>0</td><td>20.44%</td><td>19.36%</td></tr><tr><th>Previous 15 rounds · 512</th><td>37</td><td>27</td><td>3</td><td>0</td><td>0</td><td>9.47%</td><td>9.36%</td></tr><tr><th>Last proposal · 512</th><td>38</td><td>37</td><td>23</td><td>2</td><td>0</td><td>4.42%</td><td>3.82%</td></tr><tr class="key"><th>Retained after 54 rounds · 512</th><td>48</td><td>47</td><td>32</td><td>2</td><td>0</td><td>4.05%</td><td>3.62%</td></tr><tr><th>Nearest neighbor</th><td>50</td><td>1</td><td>0</td><td>0</td><td>0</td><td>24.94%</td><td>25.78%</td></tr><tr><th>Nearest neighbor + 2-opt</th><td>50</td><td>50</td><td>36</td><td>0</td><td>0</td><td>4.22%</td><td>3.74%</td></tr></tbody></table></div>
+<p class="small">All counts use 50 graphs. Gap is the percentage by which a valid tour exceeds its certified optimum. Failed tours have no gap. The last two rows are separate CPU comparisons. The two graph-specific runs used different GPUs, so the comparison measures the full runs. Hardware can affect the greedy choices.</p>
+</section>
+<section><h2>Why the first token matters</h2>
+<p>On 576 two-edge masks of connected tours, the exposed paths admitted a shorter tour. The model restored one of the removed edges on the very first token 287 times. Reconnecting the other endpoints then recreates the old tour. None of those attempts improved it. When the first token made a different connection, 255 of 289 attempts improved the tour.</p>
+<p>The two failures show the same tendency. <a href="remasking.html#graph=14&pass=272">Graph 014</a> ended in cycles of 10 and 90 cities. Of 44 masks allowing a single tour, 39 returned the original edges. <a href="remasking.html#graph=45&pass=454">Graph 045</a> ended with 23 and 77 cities. Seven of ten such chances returned the same edges.</p>
+<p>In the previous run, the shorter safe edge sometimes led to a longer tour. The <a href="../../moe-mask512-50-20261212/results/diagnosis.html">edge analysis</a> compares the best completion after each choice and links to the actual passes.</p>
+<div class="panel"><p><strong>Next test.</strong> On the first pass after a cut, check the top token at each masked position. If any position proposes a new edge that keeps the remaining paths connectable, commit the most confident such position. Otherwise keep the usual greedy rule. The model still supplies every token. The saved logs contain only the winning position, so this idea needs a new evaluation.</p></div>
+<span class="local-artifact" title="Retained in the research workspace; not included in this public export">All 2,700 mask decisions <small>(local file)</small></span> · <span class="local-artifact" title="Retained in the research workspace; not included in this public export">Offline check <small>(local file)</small></span>
+</section>
+<section><h2>How close is this to the published result?</h2>
+<p>The model missed the provisional target. <a href="https://arxiv.org/html/2509.16865v1#S5.T2">LLMCoSolver, Table 2</a> reports a 1.34% mean gap for graphs with 70–100 cities using best-of-N sampling. This exploratory test reused 50 fixed 100-city graphs, with one trajectory per graph. A direct comparison would require matching the test set and sampling protocol.</p>
+<p>In a separate <span class="local-artifact" title="Retained in the research workspace; not included in this public export">offline calculation <small>(local file)</small></span>, choosing the shortest allowed reconnection at every round yielded 50 valid tours and a 1.24% mean gap. Every changed answer affects the next mask. This checks what the schedule can express under ideal choices. It gives no score or guarantee for LLaDA. No calculated reconnections or optimal tours entered model generation.</p>
+</section>
+<section id="graphs"><div class="split"><h2>Compare the same graphs</h2><label>Show <select id="filter"><option value="all">All 50 graphs</option><option value="new">11 newly valid</option><option value="open">2 still split</option><option value="shorter">36 shorter</option><option value="longer">1 longer</option></select></label></div>
+<p>Open a gap to inspect the retained answer at the pass when it was generated. Changes are in percentage points. A negative change means a shorter tour.</p>
+<div class="table"><table id="pairs"><thead><tr><th>Graph</th><th>15 rounds</th><th>54 rounds</th><th>Change</th><th>Kept round</th><th>Pass</th><th>Optimum</th></tr></thead><tbody><tr data-status="shorter"><th><a href="remasking.html#graph=0&pass=300">eval-000</a></th>
+        <td><a href="../../moe-mask512-50-20261212/results/remasking.html#graph=0&pass=316">6.13%</a></td>
+        <td><a href="remasking.html#graph=0&pass=300">2.12%</a></td><td>-4.00 pp</td>
+        <td>19</td><td><a href="remasking.html#graph=0&pass=300">300</a></td>
+        <td>7,892.78</td></tr><tr data-status="shorter"><th><a href="remasking.html#graph=1&pass=436">eval-001</a></th>
+        <td><a href="../../moe-mask512-50-20261212/results/remasking.html#graph=1&pass=400">7.47%</a></td>
+        <td><a href="remasking.html#graph=1&pass=436">3.50%</a></td><td>-3.98 pp</td>
+        <td>42</td><td><a href="remasking.html#graph=1&pass=436">436</a></td>
+        <td>7,841.68</td></tr><tr data-status="shorter"><th><a href="remasking.html#graph=2&pass=512">eval-002</a></th>
+        <td><a href="../../moe-mask512-50-20261212/results/remasking.html#graph=2&pass=512">17.01%</a></td>
+        <td><a href="remasking.html#graph=2&pass=512">2.32%</a></td><td>-14.69 pp</td>
+        <td>54</td><td><a href="remasking.html#graph=2&pass=512">512</a></td>
+        <td>7,386.95</td></tr><tr data-status="shorter"><th><a href="remasking.html#graph=3&pass=368">eval-003</a></th>
+        <td><a href="../../moe-mask512-50-20261212/results/remasking.html#graph=3&pass=340">10.28%</a></td>
+        <td><a href="remasking.html#graph=3&pass=368">4.29%</a></td><td>-5.98 pp</td>
+        <td>30</td><td><a href="remasking.html#graph=3&pass=368">368</a></td>
+        <td>8,074.63</td></tr><tr data-status="shorter"><th><a href="remasking.html#graph=4&pass=420">eval-004</a></th>
+        <td><a href="../../moe-mask512-50-20261212/results/remasking.html#graph=4&pass=340">12.02%</a></td>
+        <td><a href="remasking.html#graph=4&pass=420">10.13%</a></td><td>-1.89 pp</td>
+        <td>39</td><td><a href="remasking.html#graph=4&pass=420">420</a></td>
+        <td>7,867.54</td></tr><tr data-status="shorter"><th><a href="remasking.html#graph=5&pass=304">eval-005</a></th>
+        <td><a href="../../moe-mask512-50-20261212/results/remasking.html#graph=5&pass=400">7.23%</a></td>
+        <td><a href="remasking.html#graph=5&pass=304">3.96%</a></td><td>-3.27 pp</td>
+        <td>20</td><td><a href="remasking.html#graph=5&pass=304">304</a></td>
+        <td>7,533.51</td></tr><tr data-status="shorter"><th><a href="remasking.html#graph=6&pass=492">eval-006</a></th>
+        <td><a href="../../moe-mask512-50-20261212/results/remasking.html#graph=6&pass=284">9.06%</a></td>
+        <td><a href="remasking.html#graph=6&pass=492">1.52%</a></td><td>-7.55 pp</td>
+        <td>51</td><td><a href="remasking.html#graph=6&pass=492">492</a></td>
+        <td>7,817.29</td></tr><tr data-status="shorter"><th><a href="remasking.html#graph=7&pass=416">eval-007</a></th>
+        <td><a href="../../moe-mask512-50-20261212/results/remasking.html#graph=7&pass=272">9.87%</a></td>
+        <td><a href="remasking.html#graph=7&pass=416">5.27%</a></td><td>-4.60 pp</td>
+        <td>38</td><td><a href="remasking.html#graph=7&pass=416">416</a></td>
+        <td>7,698.76</td></tr><tr data-status="shorter"><th><a href="remasking.html#graph=8&pass=406">eval-008</a></th>
+        <td><a href="../../moe-mask512-50-20261212/results/remasking.html#graph=8&pass=340">9.52%</a></td>
+        <td><a href="remasking.html#graph=8&pass=406">5.18%</a></td><td>-4.35 pp</td>
+        <td>37</td><td><a href="remasking.html#graph=8&pass=406">406</a></td>
+        <td>7,815.70</td></tr><tr data-status="shorter"><th><a href="remasking.html#graph=9&pass=484">eval-009</a></th>
+        <td><a href="../../moe-mask512-50-20261212/results/remasking.html#graph=9&pass=484">9.15%</a></td>
+        <td><a href="remasking.html#graph=9&pass=484">4.61%</a></td><td>-4.55 pp</td>
+        <td>50</td><td><a href="remasking.html#graph=9&pass=484">484</a></td>
+        <td>7,934.98</td></tr><tr data-status="new"><th><a href="remasking.html#graph=10&pass=512">eval-010</a></th>
+        <td><a href="../../moe-mask512-50-20261212/results/remasking.html#graph=10&pass=500">12 + 88 cities</a></td>
+        <td><a href="remasking.html#graph=10&pass=512">5.34%</a></td><td>now valid</td>
+        <td>54</td><td><a href="remasking.html#graph=10&pass=512">512</a></td>
+        <td>7,702.49</td></tr><tr data-status="new"><th><a href="remasking.html#graph=11&pass=492">eval-011</a></th>
+        <td><a href="../../moe-mask512-50-20261212/results/remasking.html#graph=11&pass=284">12 + 88 cities</a></td>
+        <td><a href="remasking.html#graph=11&pass=492">2.21%</a></td><td>now valid</td>
+        <td>51</td><td><a href="remasking.html#graph=11&pass=492">492</a></td>
+        <td>7,539.87</td></tr><tr data-status="new"><th><a href="remasking.html#graph=12&pass=468">eval-012</a></th>
+        <td><a href="../../moe-mask512-50-20261212/results/remasking.html#graph=12&pass=424">9 + 91 cities</a></td>
+        <td><a href="remasking.html#graph=12&pass=468">3.33%</a></td><td>now valid</td>
+        <td>47</td><td><a href="remasking.html#graph=12&pass=468">468</a></td>
+        <td>7,615.31</td></tr><tr data-status="new"><th><a href="remasking.html#graph=13&pass=400">eval-013</a></th>
+        <td><a href="../../moe-mask512-50-20261212/results/remasking.html#graph=13&pass=256">18 + 82 cities</a></td>
+        <td><a href="remasking.html#graph=13&pass=400">6.80%</a></td><td>now valid</td>
+        <td>36</td><td><a href="remasking.html#graph=13&pass=400">400</a></td>
+        <td>7,673.80</td></tr><tr data-status="open"><th><a href="remasking.html#graph=14&pass=272">eval-014</a></th>
+        <td><a href="../../moe-mask512-50-20261212/results/remasking.html#graph=14&pass=440">33 + 67 cities</a></td>
+        <td><a href="remasking.html#graph=14&pass=272">10 + 90 cities</a></td><td>split</td>
+        <td>14</td><td><a href="remasking.html#graph=14&pass=272">272</a></td>
+        <td>7,620.61</td></tr><tr data-status="shorter"><th><a href="remasking.html#graph=15&pass=396">eval-015</a></th>
+        <td><a href="../../moe-mask512-50-20261212/results/remasking.html#graph=15&pass=452">6.07%</a></td>
+        <td><a href="remasking.html#graph=15&pass=396">1.24%</a></td><td>-4.83 pp</td>
+        <td>35</td><td><a href="remasking.html#graph=15&pass=396">396</a></td>
+        <td>7,501.87</td></tr><tr data-status="shorter"><th><a href="remasking.html#graph=16&pass=340">eval-016</a></th>
+        <td><a href="../../moe-mask512-50-20261212/results/remasking.html#graph=16&pass=452">10.04%</a></td>
+        <td><a href="remasking.html#graph=16&pass=340">4.12%</a></td><td>-5.92 pp</td>
+        <td>26</td><td><a href="remasking.html#graph=16&pass=340">340</a></td>
+        <td>7,691.76</td></tr><tr data-status="shorter"><th><a href="remasking.html#graph=17&pass=468">eval-017</a></th>
+        <td><a href="../../moe-mask512-50-20261212/results/remasking.html#graph=17&pass=356">5.52%</a></td>
+        <td><a href="remasking.html#graph=17&pass=468">3.01%</a></td><td>-2.51 pp</td>
+        <td>47</td><td><a href="remasking.html#graph=17&pass=468">468</a></td>
+        <td>7,446.61</td></tr><tr data-status="new"><th><a href="remasking.html#graph=18&pass=468">eval-018</a></th>
+        <td><a href="../../moe-mask512-50-20261212/results/remasking.html#graph=18&pass=424">14 + 86 cities</a></td>
+        <td><a href="remasking.html#graph=18&pass=468">7.32%</a></td><td>now valid</td>
+        <td>47</td><td><a href="remasking.html#graph=18&pass=468">468</a></td>
+        <td>7,404.95</td></tr><tr data-status="shorter"><th><a href="remasking.html#graph=19&pass=426">eval-019</a></th>
+        <td><a href="../../moe-mask512-50-20261212/results/remasking.html#graph=19&pass=424">9.36%</a></td>
+        <td><a href="remasking.html#graph=19&pass=426">1.90%</a></td><td>-7.46 pp</td>
+        <td>40</td><td><a href="remasking.html#graph=19&pass=426">426</a></td>
+        <td>8,282.72</td></tr><tr data-status="longer"><th><a href="remasking.html#graph=20&pass=484">eval-020</a></th>
+        <td><a href="../../moe-mask512-50-20261212/results/remasking.html#graph=20&pass=484">3.35%</a></td>
+        <td><a href="remasking.html#graph=20&pass=484">4.97%</a></td><td>+1.62 pp</td>
+        <td>50</td><td><a href="remasking.html#graph=20&pass=484">484</a></td>
+        <td>7,801.67</td></tr><tr data-status="shorter"><th><a href="remasking.html#graph=21&pass=512">eval-021</a></th>
+        <td><a href="../../moe-mask512-50-20261212/results/remasking.html#graph=21&pass=440">6.32%</a></td>
+        <td><a href="remasking.html#graph=21&pass=512">1.76%</a></td><td>-4.55 pp</td>
+        <td>54</td><td><a href="remasking.html#graph=21&pass=512">512</a></td>
+        <td>7,964.86</td></tr><tr data-status="shorter"><th><a href="remasking.html#graph=22&pass=426">eval-022</a></th>
+        <td><a href="../../moe-mask512-50-20261212/results/remasking.html#graph=22&pass=512">9.64%</a></td>
+        <td><a href="remasking.html#graph=22&pass=426">9.27%</a></td><td>-0.37 pp</td>
+        <td>40</td><td><a href="remasking.html#graph=22&pass=426">426</a></td>
+        <td>7,858.07</td></tr><tr data-status="shorter"><th><a href="remasking.html#graph=23&pass=358">eval-023</a></th>
+        <td><a href="../../moe-mask512-50-20261212/results/remasking.html#graph=23&pass=500">3.29%</a></td>
+        <td><a href="remasking.html#graph=23&pass=358">0.98%</a></td><td>-2.31 pp</td>
+        <td>29</td><td><a href="remasking.html#graph=23&pass=358">358</a></td>
+        <td>7,702.94</td></tr><tr data-status="shorter"><th><a href="remasking.html#graph=24&pass=492">eval-024</a></th>
+        <td><a href="../../moe-mask512-50-20261212/results/remasking.html#graph=24&pass=272">8.06%</a></td>
+        <td><a href="remasking.html#graph=24&pass=492">5.44%</a></td><td>-2.62 pp</td>
+        <td>51</td><td><a href="remasking.html#graph=24&pass=492">492</a></td>
+        <td>7,174.16</td></tr><tr data-status="shorter"><th><a href="remasking.html#graph=25&pass=416">eval-025</a></th>
+        <td><a href="../../moe-mask512-50-20261212/results/remasking.html#graph=25&pass=440">16.79%</a></td>
+        <td><a href="remasking.html#graph=25&pass=416">5.93%</a></td><td>-10.85 pp</td>
+        <td>38</td><td><a href="remasking.html#graph=25&pass=416">416</a></td>
+        <td>7,651.76</td></tr><tr data-status="shorter"><th><a href="remasking.html#graph=26&pass=320">eval-026</a></th>
+        <td><a href="../../moe-mask512-50-20261212/results/remasking.html#graph=26&pass=340">9.48%</a></td>
+        <td><a href="remasking.html#graph=26&pass=320">2.45%</a></td><td>-7.03 pp</td>
+        <td>22</td><td><a href="remasking.html#graph=26&pass=320">320</a></td>
+        <td>7,803.49</td></tr><tr data-status="new"><th><a href="remasking.html#graph=27&pass=464">eval-027</a></th>
+        <td><a href="../../moe-mask512-50-20261212/results/remasking.html#graph=27&pass=500">23 + 77 cities</a></td>
+        <td><a href="remasking.html#graph=27&pass=464">2.94%</a></td><td>now valid</td>
+        <td>46</td><td><a href="remasking.html#graph=27&pass=464">464</a></td>
+        <td>7,742.47</td></tr><tr data-status="shorter"><th><a href="remasking.html#graph=28&pass=444">eval-028</a></th>
+        <td><a href="../../moe-mask512-50-20261212/results/remasking.html#graph=28&pass=484">9.75%</a></td>
+        <td><a href="remasking.html#graph=28&pass=444">3.36%</a></td><td>-6.40 pp</td>
+        <td>43</td><td><a href="remasking.html#graph=28&pass=444">444</a></td>
+        <td>8,004.29</td></tr><tr data-status="shorter"><th><a href="remasking.html#graph=29&pass=492">eval-029</a></th>
+        <td><a href="../../moe-mask512-50-20261212/results/remasking.html#graph=29&pass=424">8.56%</a></td>
+        <td><a href="remasking.html#graph=29&pass=492">4.04%</a></td><td>-4.52 pp</td>
+        <td>51</td><td><a href="remasking.html#graph=29&pass=492">492</a></td>
+        <td>7,512.86</td></tr><tr data-status="shorter"><th><a href="remasking.html#graph=30&pass=464">eval-030</a></th>
+        <td><a href="../../moe-mask512-50-20261212/results/remasking.html#graph=30&pass=512">9.98%</a></td>
+        <td><a href="remasking.html#graph=30&pass=464">5.75%</a></td><td>-4.23 pp</td>
+        <td>46</td><td><a href="remasking.html#graph=30&pass=464">464</a></td>
+        <td>7,956.89</td></tr><tr data-status="shorter"><th><a href="remasking.html#graph=31&pass=330">eval-031</a></th>
+        <td><a href="../../moe-mask512-50-20261212/results/remasking.html#graph=31&pass=284">5.89%</a></td>
+        <td><a href="remasking.html#graph=31&pass=330">1.84%</a></td><td>-4.04 pp</td>
+        <td>24</td><td><a href="remasking.html#graph=31&pass=330">330</a></td>
+        <td>7,720.11</td></tr><tr data-status="new"><th><a href="remasking.html#graph=32&pass=502">eval-032</a></th>
+        <td><a href="../../moe-mask512-50-20261212/results/remasking.html#graph=32&pass=452">14 + 86 cities</a></td>
+        <td><a href="remasking.html#graph=32&pass=502">6.03%</a></td><td>now valid</td>
+        <td>53</td><td><a href="remasking.html#graph=32&pass=502">502</a></td>
+        <td>7,994.27</td></tr><tr data-status="shorter"><th><a href="remasking.html#graph=33&pass=448">eval-033</a></th>
+        <td><a href="../../moe-mask512-50-20261212/results/remasking.html#graph=33&pass=284">15.13%</a></td>
+        <td><a href="remasking.html#graph=33&pass=448">5.34%</a></td><td>-9.79 pp</td>
+        <td>44</td><td><a href="remasking.html#graph=33&pass=448">448</a></td>
+        <td>7,503.94</td></tr><tr data-status="shorter"><th><a href="remasking.html#graph=34&pass=382">eval-034</a></th>
+        <td><a href="../../moe-mask512-50-20261212/results/remasking.html#graph=34&pass=512">15.84%</a></td>
+        <td><a href="remasking.html#graph=34&pass=382">7.14%</a></td><td>-8.70 pp</td>
+        <td>33</td><td><a href="remasking.html#graph=34&pass=382">382</a></td>
+        <td>7,476.82</td></tr><tr data-status="shorter"><th><a href="remasking.html#graph=35&pass=468">eval-035</a></th>
+        <td><a href="../../moe-mask512-50-20261212/results/remasking.html#graph=35&pass=316">7.34%</a></td>
+        <td><a href="remasking.html#graph=35&pass=468">5.32%</a></td><td>-2.02 pp</td>
+        <td>47</td><td><a href="remasking.html#graph=35&pass=468">468</a></td>
+        <td>7,924.65</td></tr><tr data-status="shorter"><th><a href="remasking.html#graph=36&pass=512">eval-036</a></th>
+        <td><a href="../../moe-mask512-50-20261212/results/remasking.html#graph=36&pass=284">9.36%</a></td>
+        <td><a href="remasking.html#graph=36&pass=512">3.68%</a></td><td>-5.68 pp</td>
+        <td>54</td><td><a href="remasking.html#graph=36&pass=512">512</a></td>
+        <td>8,091.74</td></tr><tr data-status="shorter"><th><a href="remasking.html#graph=37&pass=310">eval-037</a></th>
+        <td><a href="../../moe-mask512-50-20261212/results/remasking.html#graph=37&pass=284">10.46%</a></td>
+        <td><a href="remasking.html#graph=37&pass=310">3.57%</a></td><td>-6.89 pp</td>
+        <td>21</td><td><a href="remasking.html#graph=37&pass=310">310</a></td>
+        <td>8,110.52</td></tr><tr data-status="new"><th><a href="remasking.html#graph=38&pass=358">eval-038</a></th>
+        <td><a href="../../moe-mask512-50-20261212/results/remasking.html#graph=38&pass=484">7 + 93 cities</a></td>
+        <td><a href="remasking.html#graph=38&pass=358">3.24%</a></td><td>now valid</td>
+        <td>29</td><td><a href="remasking.html#graph=38&pass=358">358</a></td>
+        <td>8,069.27</td></tr><tr data-status="new"><th><a href="remasking.html#graph=39&pass=492">eval-039</a></th>
+        <td><a href="../../moe-mask512-50-20261212/results/remasking.html#graph=39&pass=400">18 + 82 cities</a></td>
+        <td><a href="remasking.html#graph=39&pass=492">3.27%</a></td><td>now valid</td>
+        <td>51</td><td><a href="remasking.html#graph=39&pass=492">492</a></td>
+        <td>7,923.93</td></tr><tr data-status="shorter"><th><a href="remasking.html#graph=40&pass=334">eval-040</a></th>
+        <td><a href="../../moe-mask512-50-20261212/results/remasking.html#graph=40&pass=512">17.95%</a></td>
+        <td><a href="remasking.html#graph=40&pass=334">2.55%</a></td><td>-15.40 pp</td>
+        <td>25</td><td><a href="remasking.html#graph=40&pass=334">334</a></td>
+        <td>7,608.34</td></tr><tr data-status="shorter"><th><a href="remasking.html#graph=41&pass=502">eval-041</a></th>
+        <td><a href="../../moe-mask512-50-20261212/results/remasking.html#graph=41&pass=440">18.58%</a></td>
+        <td><a href="remasking.html#graph=41&pass=502">3.67%</a></td><td>-14.92 pp</td>
+        <td>53</td><td><a href="remasking.html#graph=41&pass=502">502</a></td>
+        <td>7,607.10</td></tr><tr data-status="shorter"><th><a href="remasking.html#graph=42&pass=292">eval-042</a></th>
+        <td><a href="../../moe-mask512-50-20261212/results/remasking.html#graph=42&pass=284">6.84%</a></td>
+        <td><a href="remasking.html#graph=42&pass=292">2.62%</a></td><td>-4.23 pp</td>
+        <td>18</td><td><a href="remasking.html#graph=42&pass=292">292</a></td>
+        <td>7,521.48</td></tr><tr data-status="shorter"><th><a href="remasking.html#graph=43&pass=444">eval-043</a></th>
+        <td><a href="../../moe-mask512-50-20261212/results/remasking.html#graph=43&pass=284">9.37%</a></td>
+        <td><a href="remasking.html#graph=43&pass=444">0.55%</a></td><td>-8.83 pp</td>
+        <td>43</td><td><a href="remasking.html#graph=43&pass=444">444</a></td>
+        <td>7,907.72</td></tr><tr data-status="new"><th><a href="remasking.html#graph=44&pass=444">eval-044</a></th>
+        <td><a href="../../moe-mask512-50-20261212/results/remasking.html#graph=44&pass=340">12 + 88 cities</a></td>
+        <td><a href="remasking.html#graph=44&pass=444">2.22%</a></td><td>now valid</td>
+        <td>43</td><td><a href="remasking.html#graph=44&pass=444">444</a></td>
+        <td>8,130.49</td></tr><tr data-status="open"><th><a href="remasking.html#graph=45&pass=454">eval-045</a></th>
+        <td><a href="../../moe-mask512-50-20261212/results/remasking.html#graph=45&pass=368">9 + 91 cities</a></td>
+        <td><a href="remasking.html#graph=45&pass=454">23 + 77 cities</a></td><td>split</td>
+        <td>45</td><td><a href="remasking.html#graph=45&pass=454">454</a></td>
+        <td>7,953.61</td></tr><tr data-status="shorter"><th><a href="remasking.html#graph=46&pass=474">eval-046</a></th>
+        <td><a href="../../moe-mask512-50-20261212/results/remasking.html#graph=46&pass=272">9.82%</a></td>
+        <td><a href="remasking.html#graph=46&pass=474">8.25%</a></td><td>-1.58 pp</td>
+        <td>48</td><td><a href="remasking.html#graph=46&pass=474">474</a></td>
+        <td>7,911.71</td></tr><tr data-status="shorter"><th><a href="remasking.html#graph=47&pass=368">eval-047</a></th>
+        <td><a href="../../moe-mask512-50-20261212/results/remasking.html#graph=47&pass=340">6.75%</a></td>
+        <td><a href="remasking.html#graph=47&pass=368">1.18%</a></td><td>-5.57 pp</td>
+        <td>30</td><td><a href="remasking.html#graph=47&pass=368">368</a></td>
+        <td>7,676.75</td></tr><tr data-status="new"><th><a href="remasking.html#graph=48&pass=492">eval-048</a></th>
+        <td><a href="../../moe-mask512-50-20261212/results/remasking.html#graph=48&pass=452">45 + 55 cities</a></td>
+        <td><a href="remasking.html#graph=48&pass=492">6.35%</a></td><td>now valid</td>
+        <td>51</td><td><a href="remasking.html#graph=48&pass=492">492</a></td>
+        <td>7,963.64</td></tr><tr data-status="shorter"><th><a href="remasking.html#graph=49&pass=300">eval-049</a></th>
+        <td><a href="../../moe-mask512-50-20261212/results/remasking.html#graph=49&pass=284">2.99%</a></td>
+        <td><a href="remasking.html#graph=49&pass=300">2.39%</a></td><td>-0.60 pp</td>
+        <td>19</td><td><a href="remasking.html#graph=49&pass=300">300</a></td>
+        <td>8,090.98</td></tr></tbody></table></div>
+<a href="remasking.html#graph=43&pass=444">Best result · graph 043</a> · <a href="remasking.html#graph=20&pass=484">Regression · graph 020</a> · <a href="../../moe-mask512-50-20261212/results/report.html">Earlier run</a>
+</section>
+<section id="hardware"><div class="eyebrow">Newton &nbsp; / &nbsp; Hardware measurements</div><h2>Both NLP hosts have L40S cards</h2>
+<p>With four workers on each host, normal generation took a median of <strong>48.28 ms per pass on nlp-l40-1</strong> and <strong>58.08 ms on bruno1</strong>. The L40S delivered 20.3% more passes per second. Each worker ran the same disjoint fixture. The first four passes were excluded for graph capture, leaving 308 warm calls per worker.</p>
+<div class="table"><table><thead><tr><th>Fixed-input check</th><th>CUDA device</th><th>ms/pass</th><th>Throughput gain</th><th>Job</th></tr></thead><tbody><tr><th>bruno1</th><td>NVIDIA L40</td><td>62.92</td><td>baseline</td><td><span class="local-artifact" title="Retained in the research workspace; not included in this public export">1579896 <small>(local file)</small></span></td></tr><tr><th>nlp-l40-1</th><td>NVIDIA L40S</td><td>48.83</td><td>+28.9%</td><td><span class="local-artifact" title="Retained in the research workspace; not included in this public export">1579898 <small>(local file)</small></span></td></tr><tr><th>nlp-l40-2</th><td>NVIDIA L40S</td><td>48.68</td><td>+29.3%</td><td><span class="local-artifact" title="Retained in the research workspace; not included in this public export">1579900 <small>(local file)</small></span></td></tr></tbody></table></div>
+<p>The second check used one card per host and identical inputs on all 616 calls. The L40 and L40S disagreed on 42 greedy position or token choices. The two L40S hosts agreed on all 616. Timing excludes setup, queue and scoring. Drivers, power limits and host conditions differed. Use the normal generation timing to estimate similar jobs.</p>
+<span class="local-artifact" title="Retained in the research workspace; not included in this public export">Measurement notes <small>(local file)</small></span> · <span class="local-artifact" title="Retained in the research workspace; not included in this public export">Results and job IDs <small>(local file)</small></span> · <span class="local-artifact" title="Retained in the research workspace; not included in this public export">Verification script <small>(local file)</small></span>
+</section>
+<section><h2>Run records</h2><p>Job 1579881 completed on four L40S cards in 6 minutes 23 seconds. The adapter was frozen after 54,200 training updates. I verified 10,000 archived draft calls and replayed 15,600 new token decisions from saved records. All 50 answers were independently scored. The graph and text checks covered the common token generator. The specialized mask was tested on TSP only. Ordinary question quality was not evaluated here.</p>
+<div class="controls"><span class="local-artifact" title="Retained in the research workspace; not included in this public export">Raw answers <small>(local file)</small></span><span class="local-artifact" title="Retained in the research workspace; not included in this public export">Tokens <small>(local file)</small></span><span class="local-artifact" title="Retained in the research workspace; not included in this public export">Scores <small>(local file)</small></span><span class="local-artifact" title="Retained in the research workspace; not included in this public export">Round data <small>(local file)</small></span><span class="local-artifact" title="Retained in the research workspace; not included in this public export">Run details <small>(local file)</small></span><span class="local-artifact" title="Retained in the research workspace; not included in this public export">Mask policy <small>(local file)</small></span><span class="local-artifact" title="Retained in the research workspace; not included in this public export">Cut ranking <small>(local file)</small></span><span class="local-artifact" title="Retained in the research workspace; not included in this public export">Scoring <small>(local file)</small></span></div></section>
+<footer><span>50 graphs &nbsp; / &nbsp; 25,600 decisions</span><a href="../../../dashboard-simple.html">Back to dashboard</a></footer>
+<script>
+const rounds=[{"r":0,"p":200,"n":4,"g":20.436434580375707,"w":0},{"r":1,"p":204,"n":16,"g":17.582450099808153,"w":0},{"r":2,"p":208,"n":21,"g":15.049812830448467,"w":0},{"r":3,"p":212,"n":26,"g":14.42050822485386,"w":0},{"r":4,"p":216,"n":27,"g":13.66077053855741,"w":1},{"r":5,"p":220,"n":28,"g":12.897896487519555,"w":1},{"r":6,"p":224,"n":31,"g":13.240862798612913,"w":1},{"r":7,"p":228,"n":34,"g":13.066401582267154,"w":1},{"r":8,"p":234,"n":35,"g":12.189263316752129,"w":1},{"r":9,"p":238,"n":35,"g":11.743129667091905,"w":1},{"r":10,"p":244,"n":39,"g":10.645228230007367,"w":1},{"r":11,"p":252,"n":40,"g":9.890474391284156,"w":3},{"r":12,"p":256,"n":40,"g":9.47925894162732,"w":4},{"r":13,"p":262,"n":40,"g":9.170128342208292,"w":4},{"r":14,"p":272,"n":41,"g":8.913557931203137,"w":6},{"r":15,"p":276,"n":41,"g":8.54411780369484,"w":7},{"r":16,"p":282,"n":43,"g":8.078069651967553,"w":9},{"r":17,"p":286,"n":43,"g":7.814592189721632,"w":12},{"r":18,"p":292,"n":43,"g":7.396134370422275,"w":16},{"r":19,"p":300,"n":43,"g":7.0674706103680425,"w":17},{"r":20,"p":304,"n":43,"g":6.891642176035598,"w":17},{"r":21,"p":310,"n":45,"g":6.884259375990078,"w":19},{"r":22,"p":320,"n":45,"g":6.498040880177652,"w":19},{"r":23,"p":324,"n":45,"g":6.272187603494525,"w":19},{"r":24,"p":330,"n":45,"g":6.121060717742794,"w":19},{"r":25,"p":334,"n":45,"g":6.008932143534029,"w":19},{"r":26,"p":340,"n":45,"g":5.8821978628808855,"w":19},{"r":27,"p":348,"n":46,"g":5.696621611713211,"w":20},{"r":28,"p":352,"n":46,"g":5.620344006803931,"w":20},{"r":29,"p":358,"n":46,"g":5.569494462626943,"w":20},{"r":30,"p":368,"n":46,"g":5.352118596753668,"w":23},{"r":31,"p":372,"n":46,"g":5.28436133730439,"w":23},{"r":32,"p":378,"n":47,"g":5.293843982830389,"w":24},{"r":33,"p":382,"n":47,"g":5.211387048982229,"w":25},{"r":34,"p":388,"n":47,"g":5.116927465199182,"w":25},{"r":35,"p":396,"n":47,"g":4.952412948682939,"w":26},{"r":36,"p":400,"n":47,"g":4.92087225122256,"w":26},{"r":37,"p":406,"n":47,"g":4.829403380495725,"w":26},{"r":38,"p":416,"n":48,"g":4.976458486222174,"w":26},{"r":39,"p":420,"n":48,"g":4.911310658372358,"w":26},{"r":40,"p":426,"n":48,"g":4.81279041541172,"w":26},{"r":41,"p":430,"n":48,"g":4.802654850612019,"w":27},{"r":42,"p":436,"n":48,"g":4.749119362078529,"w":27},{"r":43,"p":444,"n":48,"g":4.683373744053858,"w":27},{"r":44,"p":448,"n":48,"g":4.625894833699475,"w":27},{"r":45,"p":454,"n":48,"g":4.604933020401017,"w":27},{"r":46,"p":464,"n":48,"g":4.394573121821059,"w":29},{"r":47,"p":468,"n":48,"g":4.326152330704217,"w":29},{"r":48,"p":474,"n":48,"g":4.279725543071277,"w":29},{"r":49,"p":478,"n":48,"g":4.263755482346283,"w":29},{"r":50,"p":484,"n":48,"g":4.2293582069654025,"w":31},{"r":51,"p":492,"n":48,"g":4.110241533089833,"w":32},{"r":52,"p":496,"n":48,"g":4.09987090745811,"w":32},{"r":53,"p":502,"n":48,"g":4.079673782840206,"w":32},{"r":54,"p":512,"n":48,"g":4.046821635081136,"w":32}],get=x=>document.getElementById(x),slider=get('round'),canvas=get('trend');
+function show(){
+ const c=canvas.getContext('2d'),d=devicePixelRatio||1,w=canvas.clientWidth,h=canvas.clientHeight;
+ canvas.width=w*d;canvas.height=h*d;c.scale(d,d);
+ const r=rounds[+slider.value],x=v=>42+(w-75)*v.r/54,y=v=>h-16-(h-34)*v/50;
+ c.font='12px system-ui';c.textAlign='right';c.textBaseline='middle';
+ for(const n of [0,10,20,30,40,50]){
+  c.fillStyle='#4c6167';c.fillText(n,30,y(n));c.fillStyle='#e1e9e9';c.fillRect(42,y(n),w-75,1)
+ }
+ c.fillStyle='#819599';c.fillRect(x(r),12,1,h-23);
+ for(const [key,col] of [['n','#057862'],['w','#4669ac']]){
+  c.lineWidth=2.6;c.strokeStyle=col;c.fillStyle=col;c.beginPath();
+  rounds.forEach(q=>c.lineTo(x(q),y(q[key])));c.stroke();
+  c.beginPath();c.arc(x(r),y(r[key]),5,0,Math.PI*2);c.fill()
+ }
+ get('clock').textContent=(r.r?'Round '+r.r:'Draft')+' · Pass '+r.p;
+ get('readout').textContent=r.n+' valid tours · '+r.w+' within 5% · '+r.g.toFixed(2)+'% mean gap on valid tours'
+}
+get('filter').onchange=e=>document.querySelectorAll('#pairs tbody tr').forEach(row=>row.hidden=e.target.value!=='all'&&row.dataset.status!==e.target.value);
+slider.oninput=show;canvas.onclick=e=>{slider.value=Math.round((e.offsetX-42)*54/(canvas.clientWidth-75));show()};
+new ResizeObserver(show).observe(canvas);show();
+</script></body></html>

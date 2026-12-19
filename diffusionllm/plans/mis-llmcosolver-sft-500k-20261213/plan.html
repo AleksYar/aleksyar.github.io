@@ -1,0 +1,238 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LoRA on the MIS100 checkpoint</title><style>
+:root{--ink:#132e39;--soft:#465f68;--accent:#066f61;--pale:#eaf4f1;--line:#ccdbd9}
+*{box-sizing:border-box}
+html{scroll-padding-top:22px}
+body{margin:0;background:#f9fbfa;color:var(--ink);font:16px/1.59 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+.wrap{width:min(1060px,91%);margin:auto}
+header{background:white;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;font-size:17px;font-weight:720;text-decoration:none;color:var(--ink);letter-spacing:-.4px}
+.brand i{background:var(--accent);width:7px;height:7px;border-radius:2px;display:block;box-shadow:9px 0 var(--accent),0 9px var(--accent),9px 9px #a9cec5;transform:translateY(-4.5px);margin-right:19px}
+.bar{display:flex;align-items:center;justify-content:space-between;padding:16px 0;font-size:14px;color:var(--soft);gap:6px;flex-wrap:wrap}
+h1,h2{letter-spacing:-.039em;line-height:1.12;margin:0;text-wrap:balance;font-weight:680}
+h1{font-size:clamp(32px,4vw,47px);max-width:900px;margin:14px 0 20px}
+h2{font-size:clamp(23px,2.65vw,30px);margin-bottom:19px;display:flex;gap:12px;align-items:baseline}
+#intro{padding:42px 0 32px}
+.label,h2 small{font-size:12px;letter-spacing:.085em;text-transform:uppercase;font-weight:700;color:var(--accent)}
+#intro p{max-width:87ch;font-size:17px}
+#intro p+p{color:var(--soft)}
+strong{color:var(--ink);font-weight:660}
+a{color:var(--accent);text-underline-offset:3px;text-decoration-thickness:1px}
+dl{margin:27px 0 0;background:var(--pale);border-radius:13px;padding:22px 0;display:grid;grid-template-columns:1fr 1fr 1.16fr 1.34fr}
+dl>div{padding:0 22px}dl>div+div{border-left:1px solid #bdd9d2}dt{font-size:14px;color:var(--soft)}dd{font-size:clamp(21px,2.3vw,28px);letter-spacing:-.038em;color:var(--accent);font-weight:650;margin:2px 0 0;line-height:1.24}
+.reader{display:grid;grid-template-columns:170px minmax(0,1fr);gap:38px}
+nav{position:sticky;top:20px;display:flex;flex-direction:column;gap:5px;padding-top:12px}
+nav a{text-decoration:none;color:var(--soft);padding:8px 4px;font-size:15px}nav a:hover{color:var(--accent);text-decoration:underline}
+nav span{display:inline-block;font-size:12px;margin-right:12px;letter-spacing:.03em;font-weight:650;color:var(--accent)}
+.top{border-top:1px solid var(--line);margin-top:6px;font-size:14px}
+section{padding:30px 0 24px;border-top:1px solid var(--line)}
+section:last-of-type{padding-bottom:64px}
+p{margin:0 0 14px}li{margin-bottom:9px}ol{padding-left:23px}
+.table{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:11px;background:white}
+table{border-collapse:collapse;font-size:15px;line-height:1.45;width:100%}
+th,td{padding:11px 15px;text-align:left;vertical-align:top}
+td{border-top:1px solid #dde6e4}
+th{font-size:14px;font-weight:620;background:#ecf2f1}
+th:first-child,td:first-child{font-weight:550;min-width:114px}
+th[align=right],td[align=right]{text-align:right}
+#timing td:not(:first-child){white-space:nowrap}
+#timing tr:nth-child(5) td,#timing tr:nth-child(6) td{background:var(--pale)}
+#checks p:last-child{margin-top:24px;border-top:1px solid var(--line);padding-top:18px;font-size:14px}
+pre{border:1px solid var(--line);background:white;border-radius:10px;color:var(--accent);padding:14px;margin-block:16px;max-width:100%;overflow:auto;font-size:15px;line-height:1.8;letter-spacing:.035em}
+code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere}
+@media(max-width:850px){.reader{display:block}nav{flex-direction:row;flex-wrap:wrap;padding-top:0;margin:0 0 18px;gap:5px 15px}nav a{padding:3px 0;font-size:14px}.top{display:none}nav span{margin-right:6px}dl{grid-template-columns:1fr 1fr;row-gap:18px}dl>div:nth-child(3){border-left:none}#intro{padding:26px 0 22px}}
+@media(max-width:530px){.wrap{width:92%}.bar{font-size:12px}.brand{font-size:15px}.label{font-size:11px}.bar span{white-space:nowrap}#intro p,body{font-size:15px}dt{font-size:12px}dd{font-size:19px}dl{grid-template-columns:1fr 1.16fr}dl>div{padding:0 10px}h2{gap:7px}section{padding:25px 0 15px}pre{font-size:12px;letter-spacing:0;padding:10px}td,th{font-size:13px;padding:9px 7px;overflow-wrap:anywhere}td:first-child,th:first-child{min-width:60px}#timing td:not(:first-child){white-space:normal}}
+@media print{body{font-size:11pt;background:white}header,aside{display:none}.wrap{width:100%}.reader{display:block}section{border:none;padding:14px 0 0}h2,h1{break-after:avoid}dl,.table,pre,tr{break-inside:avoid}a{text-decoration:none}#intro{padding:12px 0}dl>div{padding:0 12px}td,th{padding:7px;font-size:10pt}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+
+</style><style>.public-nav{display:flex;flex-wrap:wrap;gap:18px;padding:12px 20px;background:#eaf0e5;color:#245b42;font:12px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;border-bottom:1px solid #d6dfd2}.public-nav a{color:#245b42;text-decoration:none}.public-nav a:hover{text-decoration:underline}.local-artifact{color:#70756f!important;cursor:default}.local-artifact small{font-size:.8em;font-weight:400}body>.public-nav{position:relative;z-index:2}@media(min-width:651px){body:has(>.sidebar)>.public-nav{margin-left:224px}}@media(min-width:651px) and (max-width:1180px){body:has(>.sidebar)>.public-nav{margin-left:198px}}@media(min-width:651px) and (max-width:920px){body:has(>.sidebar)>.public-nav{margin-left:176px}}</style></head><body id="top"><nav class="public-nav" aria-label="Experiment library"><a href="../../index.html">← All experiments</a><a href="../../about.html">About these results</a></nav><header><div class="wrap bar"><a class="brand" href="../../dashboard-simple.html"><i></i>DiffusionLLM</a><span>Experiment design &nbsp; / &nbsp; Revision 3</span></div></header>
+<main class="wrap"><div id="intro"><div class="label">LLMCoSolver SFT · Design for review · 13 December 2026 · No job submitted</div><h1>LoRA on the MIS100 checkpoint</h1><p>Freeze the previous MIS100 generator at step 31,250. <strong>Train only a new LoRA on top of it</strong> for one epoch on LLMCoSolver’s 500,000 released MIS examples. Each graph has one bit-string answer. Use one supervised loss and leave learned remasking out of this stage.</p>
+<p>The main question is whether the model can return a maximum independent set at the requested length. The previous draft was too long on all 297 public graphs with fewer than 100 vertices.</p>
+
+<dl><div><dt>Source rows</dt><dd>500,000</dd></div><div><dt>LoRA updates</dt><dd>31,250</dd></div><div><dt>Remasking updates</dt><dd>0</dd></div><div><dt>H200 allocation</dt><dd>5h 02m – 6h 25m</dd></div></dl></div>
+<div class="reader"><aside><nav aria-label="Sections"><a href="#checkpoint"><span>01</span>Checkpoint</a><a href="#examples"><span>02</span>Examples</a><a href="#training"><span>03</span>Training</a><a href="#evaluation"><span>04</span>Evaluation</a><a href="#timing"><span>05</span>Timing</a><a href="#checks"><span>06</span>Checks</a><a class="top" href="#top">Back to top ↑</a></nav></aside>
+<article><section id="checkpoint"><h2><small>01</small>Starting checkpoint and trainable weights</h2><p>Use <span class="local-artifact" title="Retained in the research workspace; not included in this public export">Newton job 1579994’s final checkpoint <small>(local file)</small></span> at <code>~/mis100-sft-500k-20261212/production/ckpt/final.safetensors</code>. Its <span class="local-artifact" title="Retained in the research workspace; not included in this public export">saved checksum <small>(local file)</small></span> matches the <a href="../../experiments/mis100-llmcosolver-20261213/results/report.html">public evaluation</a>. Verify the actual file again before loading.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Treatment</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="https://huggingface.co/inclusionAI/LLaDA-MoE-7B-A1B-Instruct/tree/783d3467f108d28ac0a78d3e41af16ab05cabd8d">LLaDA-MoE-7B-A1B-Instruct</a></td>
+<td>Frozen BF16 backbone, bidirectional attention, original tokenizer and vocabulary head</td>
+</tr>
+<tr>
+<td>Previous MIS100 LoRA</td>
+<td>Load all 96 Q/K/V tensors, freeze them and keep them active with dropout off</td>
+</tr>
+<tr>
+<td>New LoRA</td>
+<td>Train Q/K/V in all 16 layers, rank 64, alpha 64, dropout 0, no bias. 96 FP32 tensors with 12,582,912 parameters</td>
+</tr>
+<tr>
+<td>Previous remasking network</td>
+<td>Exclude its four tensors. No selector, auxiliary loss, refinement or reinforcement learning</td>
+</tr>
+</tbody></table></div>
+<p>For each adapted projection, <strong>W = W₀ + ΔW_MIS100 + ΔW_new</strong>. Keep the two additions separate to avoid rounding the previous weights. Initialize the new A matrix with Kaiming uniform, seed 43, and B to zero. Before training, require identical logits and drafts to the previous generator on fixed MIS, TSP and ordinary prompts. Start a new optimizer. Export the new adapter with the mandatory base and parent hashes.</p>
+</section>
+<section id="examples"><h2><small>02</small>Exactly which 500,000 examples</h2><p>Read every row of the <a href="https://drive.google.com/file/d/10r_OZ22iSxsWnTwzabN6JKVtg_HXzwq9/view">authors’ MIS SFT file</a> once, including 30 repeats. Keep the vertex order, edges, neighbor hints and supplied optimal set, even when several optima exist. No resampling, augmentation, new labels, ordinary questions, TSP or RL rows enter training. The parent already learned from a different 500,000 MIS100 graphs. This experiment measures additional training on the release.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th><span class="local-artifact" title="Retained in the research workspace; not included in this public export">Verified on the released data <small>(local file)</small></span></th>
+<th align="right">Count</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Erdős–Rényi / Barabási–Albert</td>
+<td align="right">249,551 / 250,449</td>
+</tr>
+<tr>
+<td>Vertices per graph / rows with 100 vertices</td>
+<td align="right">10–100 / 5,409</td>
+</tr>
+<tr>
+<td>Feasible reference sets independently verified optimal</td>
+<td align="right">500,000</td>
+</tr>
+<tr>
+<td>Labeled graph matches with public 300 / local MIS100 256</td>
+<td align="right">0 / 0</td>
+</tr>
+</tbody></table></div>
+<p>Use the <span class="local-artifact" title="Retained in the research workspace; not included in this public export">same compact prompt as the public test <small>(local file)</small></span>. It lists each edge once and preserves the supplied high-degree neighbors and degrees. The original graph text alone exceeds 8,192 tokens on 19,573 rows. Compact sequences fit in 746–3,673 tokens including the answer window, without truncation.</p>
+<p>Request <strong>exactly n consecutive bits</strong>. Bit i selects zero-based vertex i when it is 1. Each digit is one token. Append one internal role-end token. Omit spaces, brackets, set size and explanation. <span class="local-artifact" title="Retained in the research workspace; not included in this public export">Source row 0 <small>(local file)</small></span> has 60 vertices and 13 selected.</p>
+<pre><code>000100010000000000101001000000000000000100011001001010001010
+</code></pre>
+</section>
+<section id="training"><h2><small>03</small>One supervised loss and one epoch</h2><p><a href="https://arxiv.org/pdf/2509.16865#page=5">LLMCoSolver §4.2</a> predicts the solution one token at a time with causal attention. LLaDA can see both directions, so copying that loss onto a clean answer would expose the labels. Adapt <a href="https://arxiv.org/pdf/2502.09992#page=4">LLaDA’s response masking</a> with one simple rule.</p>
+<ol>
+<li>Keep the graph visible. Draw k uniformly from 1 through n + 1. Hide k uniformly chosen positions in the reference bits and end token, without replacement. Keep the unused slots in the 601-position window masked and unscored.</li>
+<li>Run LLaDA once. Compute full-vocabulary cross-entropy at the k hidden positions. Average within each graph, then equally across the 16 graphs. Visible tokens, prompt and unused slots have zero loss.</li>
+<li>Update only the new LoRA. This masking happens once on a known answer. The model never chooses positions to revisit. The <span class="local-artifact" title="Retained in the research workspace; not included in this public export">fixed random draws <small>(local file)</small></span> supervise 13,963,729 digits and 256,466 end tokens.</li>
+</ol>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Proposed value</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Training volume</td>
+<td>500,000 rows × 1 epoch ÷ 16 graphs = <strong>31,250 new updates</strong></td>
+</tr>
+<tr>
+<td>Optimizer</td>
+<td>AdamW, peak 2 × 10⁻⁴, weight decay 0.01, betas 0.9 / 0.999, epsilon 10⁻⁸, gradient norm cap 1</td>
+</tr>
+<tr>
+<td>Schedule</td>
+<td>20 warmup steps, then linear decay to zero</td>
+</tr>
+<tr>
+<td>Batching</td>
+<td>Group by length, shuffle batches with seed 1783. Weight gradients by graph count across replicas</td>
+</tr>
+<tr>
+<td>Selection</td>
+<td>Use the final new update 31,250. Save resumable state every 500 steps, at diagnostics and before timeout</td>
+</tr>
+</tbody></table></div>
+<p>Rank, alpha, effective batch and peak learning rate follow <a href="https://arxiv.org/pdf/2509.16865#page=25">Appendices B–C</a>. Epoch count, warmup, decay and schedule follow the <a href="https://github.com/Summer142857/LLMCoSolver/blob/f6388991d243c0aa91d9ee7e2fa18ed1c9e72477/main_train.py#L96-L108">released defaults</a>. We keep the previous generator’s Q/K/V scope and standard AdamW. The authors also adapt Qwen’s output and feed-forward projections and default to 8-bit AdamW.</p>
+</section>
+<section id="evaluation"><h2><small>04</small>How to score the result</h2><p>Generate one draft per prompt with both LoRAs active on every task. Start with 601 masks. For 128 greedy passes, commit the four or five most confident remaining predictions. Never reopen a token. Read to the first generated terminator. No forced length, bit restriction, clipping, repair or best-of-N.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Final panel</th>
+<th>Previous draft</th>
+<th>Main measurement</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="../../experiments/mis100-llmcosolver-20261213/results/report.html">300 public MIS graphs</a></td>
+<td>3 correct lengths, 0 valid, 0 optimal</td>
+<td><strong>Optimal count out of all 300</strong></td>
+</tr>
+<tr>
+<td><a href="../../experiments/mis100-sft-500k-20261212/results/report.html">256 held-out MIS100 graphs</a></td>
+<td>65 valid, 57/256 optimal</td>
+<td>Fixed-size retention</td>
+</tr>
+<tr>
+<td>64 ordinary questions</td>
+<td>38 correct</td>
+<td>Accuracy</td>
+</tr>
+<tr>
+<td>100 TSP100 instances</td>
+<td>0 valid</td>
+<td>Valid tours and gap if defined</td>
+</tr>
+</tbody></table></div>
+<p>Count any independent set of optimal size. Report format, edge conflicts, feasibility and optimality over all cases, plus mean relative shortfall among valid answers. Break down by size and family. Compare against saved drafts before refinement. The <span class="local-artifact" title="Retained in the research workspace; not included in this public export">public test overlaps the RL release <small>(local file)</small></span>, which is excluded.</p>
+<p>Keep the prior 64 development graphs at 100k and 250k rows, plus their 64 relabelings at 250k. These 192 diagnostics never choose the checkpoint. Reserve all 720 final answers for the end.</p>
+</section>
+<section id="timing"><h2><small>05</small>Estimated time on three H200 NVLs</h2><div class="table"><table>
+<thead>
+<tr>
+<th>Phase</th>
+<th align="right">Planning</th>
+<th align="right">Slower</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Isolated timing and verification</td>
+<td align="right">5 min</td>
+<td align="right">8 min</td>
+</tr>
+<tr>
+<td>31,250 optimizer updates</td>
+<td align="right">4 h 12 min</td>
+<td align="right">5 h 13 min</td>
+</tr>
+<tr>
+<td>912 draft generations</td>
+<td align="right">39 min</td>
+<td align="right">52 min</td>
+</tr>
+<tr>
+<td>Loading, saves and scoring</td>
+<td align="right">6 min</td>
+<td align="right">12 min</td>
+</tr>
+<tr>
+<td><strong>Allocated wall time</strong></td>
+<td align="right"><strong>5 h 02 min</strong></td>
+<td align="right"><strong>6 h 25 min</strong></td>
+</tr>
+<tr>
+<td><strong>GPU-hours</strong></td>
+<td align="right"><strong>15.1</strong></td>
+<td align="right"><strong>19.2</strong></td>
+</tr>
+<tr>
+<td>CPU packing, verification, transfer and reporting</td>
+<td align="right">13 min</td>
+<td align="right">32 min</td>
+</tr>
+<tr>
+<td><strong>Elapsed excluding implementation, queue and recovery</strong></td>
+<td align="right"><strong>5 h 15 min</strong></td>
+<td align="right"><strong>6 h 57 min</strong></td>
+</tr>
+</tbody></table></div>
+<p>The <span class="local-artifact" title="Retained in the research workspace; not included in this public export">calculation <small>(local file)</small></span> uses <span class="local-artifact" title="Retained in the research workspace; not included in this public export">31,250 measured steps <small>(local file)</small></span> on three synchronized replicas with a 5 + 5 + 6 split. Mean sequence length falls from 2,333 to 1,488 tokens. About 57% of rows are shorter than the previous minimum. The slower estimate caps the speedup below the fitted range.</p>
+<p>Allow 5–10% for training uncertainty and another 5–10% on training and generation for the extra adapter. These are assumptions. Estimated steps take 0.484–0.601 seconds. Draft times use previous traces scaled to 128 passes or the previous 95th percentile. Totals use unrounded times. The slower estimate plus one hour of recovery fits the 12–15 hour budget. No new GPU measurement or queue check has run.</p>
+</section>
+<section id="checks"><h2><small>06</small>Checks before a launch</h2><ul>
+<li>Verify the parent hash and allowed tensors. Round-trip every compact record through the tokenizer, then check all IDs, labels, order, masking and evaluation hashes before submission and again at use. The existing audit spot-checked tokenization on 521 training rows.</li>
+<li>Test recovery on the actual producer and launcher. Save successes per ID, retry only unresolved infrastructure failures once and let independent panels finish. Test mid-batch rejection, exhausted retries, incomplete inputs and exact resume of weights, optimizer, scheduler, RNG and cursor. Block only consumers missing a required input.</li>
+<li>Compare available Newton configurations by time to results. Check maximum-length memory, finite updates, frozen weights, checkpoint reload and identical decoding paths on isolated inputs. Discard test weights and charge every attempt to the budget.</li>
+<li>Report this as an <strong>SFT-only control</strong>. The <span class="local-artifact" title="Retained in the research workspace; not included in this public export">project requirements <small>(local file)</small></span> reserve full-system claims for a shared learned remasker demonstrably active on all tasks. That phase is deferred. A standalone control requires explicit agreement before launch.</li>
+</ul>
+<p><span class="local-artifact" title="Retained in the research workspace; not included in this public export">Exact configuration <small>(local file)</small></span> · <span class="local-artifact" title="Retained in the research workspace; not included in this public export">Data audit <small>(local file)</small></span> · <span class="local-artifact" title="Retained in the research workspace; not included in this public export">Timing evidence <small>(local file)</small></span> · <span class="local-artifact" title="Retained in the research workspace; not included in this public export">Allocation breakdown <small>(local file)</small></span> · <a href="../../dashboard-simple.html">Dashboard</a></p>
+</section></article></div></main></body></html>
