@@ -416,6 +416,56 @@ main>section+section{margin-top:42px}
 
 /* Shared ER graphs use a heuristic reference and a separate explorer. */
 #mcJump{margin-top:12px}
+#llmJump{display:flex;width:fit-content;margin-top:13px}
+#llmJump+#matchedJump:not([hidden]){margin-top:5px}
+#llmcosolver .row{flex-wrap:wrap}
+#llmcosolver .dek{max-width:1080px}
+.llmGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:var(--g)}
+#llmcosolver h3{font-size:18px;line-height:1.4}
+#llmcosolver table{margin:13px 0 0;white-space:normal}
+#llmcosolver td,#llmcosolver th{padding:8px 10px}
+#llmcosolver small{display:block;color:var(--muted);font-size:12px;font-weight:450;line-height:1.5}
+#llmcosolver .link{text-align:left}
+#llmcosolver .link svg{width:14px;height:14px}
+#llmLocalRows{background:#f2faf6}
+#llmLocalRows b,#llmLocalRows .link{color:var(--teal)}
+#llmPaperRows td:first-child,#llmPaperRows b{color:var(--blue)}
+#llmcosolver .legend{margin:15px 0 4px;gap:8px 17px}
+#llmcosolver .legend a{margin-left:auto}
+.llmGroup{display:grid;grid-template-columns:160px minmax(0,1fr);gap:14px;align-items:center;padding:17px 0;border-bottom:1px solid #e2e9e6}
+.llmBar{display:flex;gap:6px;align-items:center;min-height:24px;color:var(--teal)}
+.llmBar+.llmBar{color:var(--blue)}
+.llmBar b{font-size:13px;text-align:right;width:60px}
+.llmTrack{flex:1;height:8px;background:#eef2f2;border-radius:2px}
+.llmTrack i{height:100%;display:block;border-radius:2px;background:var(--green)}
+.llmBar+.llmBar .llmTrack i{background:var(--blue)}
+#llmBudget{padding:14px 23px;border-radius:12px;border:1px solid var(--line);background:white}
+#llmBudget summary{font-weight:600;font-size:14px;color:var(--teal)}
+#llmBudget .llmGrid{align-items:start;gap:4%}
+#llmBudget a{margin-top:14px}
+#llmcosolver .sources{justify-content:flex-start;gap:8px 20px;margin-top:14px}
+@media(min-width:871px) and (max-width:1060px){
+ .top{gap:12px}header nav{gap:15px}header nav a{font-size:13px}
+}
+@media(max-width:940px){
+ .llmGrid{grid-template-columns:minmax(0,1fr)}
+ #llmBudget .llmGrid{gap:0}
+}
+@media(max-width:610px){
+ header nav{justify-content:space-between;gap:0;white-space:nowrap}
+ header nav a{font-size:clamp(10px,2.7vw,13px)}
+ #llmcosolver td,#llmcosolver th{font-size:12px;padding:7px 4px}
+ #llmcosolver small{font-size:11px}
+ .llmGroup{grid-template-columns:1fr;gap:6px;padding:11px 0}
+ .llmGroup>div:first-child{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}
+ #llmcosolver .legend{gap:8px 12px}
+ #llmcosolver .legend a{margin:0}
+ #llmBudget{padding:12px 15px}
+}
+@media(max-width:354px){
+ header nav{justify-content:center;flex-wrap:wrap;gap:0 16px}
+ header nav a{font-size:11px;padding:6px 0}
+}
 #mcOther{margin:26px 0 9px}
 #mcRun>.footnote{margin:7px 0 16px}
 #mcSummary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:16px 0;border-block:1px solid var(--line)}
@@ -638,6 +688,7 @@ main>section+section{margin-top:42px}
       <a href="#overview">Overview</a>
       <a href="#graphs">Graphs</a>
       <a href="#scores">Scores</a>
+      <a href="#llmcosolver">LLMCoSolver</a>
       <a href="#maskco">MaskCO</a>
       <a href="#questions">Questions</a>
       <a href="#methods">Methods</a>
@@ -658,6 +709,7 @@ main>section+section{margin-top:42px}
 
 </div>
 <div id="summary" class="metrics"></div>
+<a class="link" id="llmJump" href="#llmcosolver">Compare the fresh LoRA with LLMCoSolver’s published MIS results <i data-icon="right"></i></a>
 <a class="link" id="matchedJump" href="#matchedRun" hidden>Compare MaskCO and our solvers on 756 MIS graphs <i data-icon="right"></i></a>
 <a class="link" id="mc4000Jump" href="#mc4000Run" hidden>MaskCO on 756 graphs with 4,000 passes <i data-icon="right"></i></a>
 <a class="link" id="mcJump" href="#mcRun" hidden>MaskCO on 100 new ER graphs with 300–400 vertices <i data-icon="right"></i></a>
@@ -790,6 +842,61 @@ main>section+section{margin-top:42px}
     </article>
   </div>
   <div class="row audit" id="auditLine"></div>
+</section>
+<section id="llmcosolver" aria-labelledby="llmTitle">
+  <div class="row sectionHead">
+    <h2 id="llmTitle">Comparison with LLMCoSolver</h2>
+    <button id="llmCSV">Comparison CSV <i data-icon="download"></i></button>
+  </div>
+  <p class="dek" id="llmFinding"></p>
+  <div class="llmGrid">
+    <article>
+      <div class="row"><h3>Mixed sizes · 10–100 vertices</h3><a class="link" href="https://proceedings.neurips.cc/paper_files/paper/2025/file/f0c6c93e1dbff84daf6082fef7e1a094-Paper-Conference.pdf#page=7" target="_blank" rel="noopener noreferrer">Table 1 ↗</a></div>
+      <table id="llmMixed" aria-label="Results on mixed graph sizes">
+        <thead><tr><th scope="col">Method</th><th scope="col">Valid ↑</th><th scope="col">Mean gap ↓</th></tr></thead>
+        <tbody id="llmLocalRows"></tbody>
+        <tbody id="llmPaperRows"></tbody>
+      </table>
+      <p class="footnote">The LoRA produced one 128-pass draft per graph with learned remasking disabled. LLMCoSolver trains Qwen2.5-7B with supervised fine-tuning (SFT), then reinforcement learning (RL).</p>
+      <p class="footnote">The authors’ evaluation script defaults to the first 100 graphs. We show that subset separately because the paper does not identify the exact rows in Table 1.</p>
+    </article>
+    <article>
+      <div class="row">
+        <h3>Results by graph size</h3>
+        <select id="llmMetric" aria-label="LLMCoSolver comparison metric">
+          <option value="gap">Mean gap</option>
+          <option value="1">Gap below 1%</option>
+          <option value="5">Gap below 5%</option>
+          <option value="10">Gap below 10%</option>
+        </select>
+      </div>
+      <div class="legend">
+        <span><i class="swatch" style="--sw:var(--green)"></i>Fresh LoRA</span>
+        <span><i class="swatch" style="--sw:var(--blue)"></i>LLMCoSolver · best of 8</span>
+        <a class="link" href="https://proceedings.neurips.cc/paper_files/paper/2025/file/f0c6c93e1dbff84daf6082fef7e1a094-Paper-Conference.pdf#page=8" target="_blank" rel="noopener noreferrer">Table 2 ↗</a>
+      </div>
+      <div id="llmBands" aria-live="polite"></div>
+      <p id="llmRule" class="footnote"></p>
+      <p class="footnote">Table 2 uses 100 graphs per size group. The public release has 82, 74 and 88. The other 56 fall between groups and count toward the full result. Select a size to explore the LoRA answers.</p>
+    </article>
+  </div>
+  <details id="llmBudget">
+    <summary>How candidate count affects LLMCoSolver on 70–100 vertices</summary>
+    <div class="llmGrid">
+      <div>
+        <p id="llmLarge"></p>
+        <p class="footnote">A smaller average gap can coincide with more invalid answers. Only valid sets contribute to the mean, so changing the number of candidates also changes which graphs enter the average.</p>
+        <a class="link" href="https://proceedings.neurips.cc/paper_files/paper/2025/file/f0c6c93e1dbff84daf6082fef7e1a094-Paper-Conference.pdf#page=30" target="_blank" rel="noopener noreferrer">Table 8 · Test-time sampling ↗</a>
+      </div>
+      <table aria-label="LLMCoSolver sampling on large graphs"><thead><tr><th>Candidates</th><th>Valid ↑</th><th>Mean gap ↓</th></tr></thead><tbody id="llmSampling"></tbody></table>
+    </div>
+  </details>
+  <div class="row sources">
+    <a class="link" href="https://proceedings.neurips.cc/paper_files/paper/2025/file/f0c6c93e1dbff84daf6082fef7e1a094-Paper-Conference.pdf#page=6" target="_blank" rel="noopener noreferrer">Jiang et al. · NeurIPS 2025 ↗</a>
+    <a class="link" href="https://drive.google.com/drive/folders/1ARko8wgEvnPKZ3xi2JKH_7fWUi3ca6tC" target="_blank" rel="noopener noreferrer">Released MIS data ↗</a>
+    <a class="link" href="https://github.com/Summer142857/LLMCoSolver/blob/f6388991d243c0aa91d9ee7e2fa18ed1c9e72477/eval.py#L34-L40" target="_blank" rel="noopener noreferrer">Evaluation defaults ↗</a>
+    <a class="link" href="https://github.com/Summer142857/LLMCoSolver/blob/f6388991d243c0aa91d9ee7e2fa18ed1c9e72477/utils.py#L775-L810" target="_blank" rel="noopener noreferrer">Gap calculation ↗</a>
+  </div>
 </section>
 <section id="maskco" aria-labelledby="maskTitle">
   <div class="row sectionHead">
@@ -1143,6 +1250,12 @@ const edgesOf=r=>{
 const degreeBins=['< 200','200–399','400–999','1,000+'];
 const bands=()=>panel==='mis'?degreeBins:panel==='public'?['10–25','26–50','51–75','76–100']:[panel==='rb'?'100–125':'101–125','126–150','151–175','176–200'];
 const bandOf=r=>panel==='mis'?[200,400,1000,Infinity].findIndex(limit=>edgesOf(r).length<limit):Math.max(0,Math.floor((r.n-(panel==='public'?1:101))/25));
+const releaseGroups={
+  first100:['First 100 graphs',r=>r.id<100],
+  small:['10–30',r=>r.n>=10&&r.n<=30],
+  medium:['40–60',r=>r.n>=40&&r.n<=60],
+  large:['70–100',r=>r.n>=70&&r.n<=100]
+};
 const byFamily=(rows,k)=>k==='all'?rows:rows.filter(r=>r.f===k);
 const score=(rows,metric)=>rows.filter(r=>r.score[metric]).length;
 const gap=rows=>{
@@ -1163,6 +1276,8 @@ function choosePanel(k){
   $('bandLabel').firstElementChild.textContent=k==='mis'?'Edges':'Vertices';
   $('family').innerHTML=Object.entries(families).filter(([f])=>byFamily(rows,f).length).map(([f,s])=>option(f,f==='all'?'All families':s)).join('');
   $('band').innerHTML=option('all',k==='mis'?'All counts':'All sizes')+bands().map((s,i)=>option(i,s)).join('');
+  if(k==='public')$('band').insertAdjacentHTML('beforeend','<optgroup label="LLMCoSolver comparison">'+
+    Object.entries(releaseGroups).map(([key,[name]])=>option(key,name)).join('')+'</optgroup>');
   $('outcome').value='all';
   hiddenSeries.clear();
   $('series').replaceChildren();
@@ -1528,7 +1643,8 @@ function tileInfo(r){
 function filterGraphs(){
   pause();
   const family=$('family').value,band=$('band').value,outcome=$('outcome').value;
-  filtered=byFamily(panelRows(),family).filter(r=>(band==='all'||bandOf(r)===+band)&&(outcome==='all'||typeOf(r)===outcome));
+  const inBand=panel==='public'&&Object.hasOwn(releaseGroups,band)?releaseGroups[band][1]:r=>band==='all'||bandOf(r)===+band;
+  filtered=byFamily(panelRows(),family).filter(r=>inBand(r)&&(outcome==='all'||typeOf(r)===outcome));
   const n=filtered.length;
   $('matches').textContent=n+' of '+panelRows().length+' graphs';
   $('graphSpace').hidden=!n;$('noCases').hidden=!!n;
@@ -2239,6 +2355,97 @@ const hashTarget=document.getElementById(location.hash.slice(1));
 if(hashTarget)requestAnimationFrame(()=>hashTarget.scrollIntoView());
 addEventListener('scroll',activeSection,{passive:true});
 activeSection();
+
+// Jiang et al., NeurIPS 2025. These are published MIS aggregates, never assigned
+// to individual graphs. The LoRA rows always come from the saved public panel.
+function setupLLMCoSolver(){
+  const paper='https://proceedings.neurips.cc/paper_files/paper/2025/file/f0c6c93e1dbff84daf6082fef7e1a094-Paper-Conference.pdf';
+  const mixed=[
+    {training:'SFT',n:1,valid:80,gap:1.71},
+    {training:'SFT + RL',n:1,valid:83,gap:1.34},
+    {training:'SFT + RL',n:8,valid:94,gap:1.04}
+  ];
+  // Table 2 reports mean gap and the fractions strictly below 1%, 5% and 10%.
+  const published={
+    small:{gap:.38,1:97,5:98,10:98},
+    medium:{gap:1.05,1:86,5:87,10:94},
+    large:{gap:2.29,1:47,5:57,10:65}
+  };
+  // Table 8: candidate count, feasibility percentage, mean gap percentage.
+  const sampling=[[1,52,1.34],[2,57,1.76],[4,68,2.70],[8,75,2.29],
+                  [16,76,2.28],[32,85,2.61],[64,92,2.23]];
+  const rows=data.graphs.public;
+  function summarize(group){
+    const good=group.filter(r=>r.score.valid);
+    const mean=good.reduce((sum,r)=>sum+r.score.gap,0)/good.length;
+    const stats={total:group.length,valid:good.length,optimal:score(group,'optimal'),gap:mean};
+    for(const k of [1,5,10]){
+      // Integer comparison excludes a miss of exactly k%, independent of rounding.
+      stats[k]=100*good.filter(r=>100*(r.opt-r.score.size)<k*r.opt).length/good.length;
+    }
+    return stats;
+  }
+  const local={all:summarize(rows)};
+  for(const [key,[,match]] of Object.entries(releaseGroups))local[key]=summarize(rows.filter(match));
+  const a=local.all,best=mixed.at(-1);
+  $('llmFinding').innerHTML='On the '+a.total+' released graphs, the fresh LoRA found <strong>'+a.optimal+
+    ' optima</strong> and returned '+a.valid+' valid sets. Its mean gap was <strong>'+pc(a.gap,2)+
+    '</strong> on valid answers. LLMCoSolver reports <strong>'+pc(best.gap,2)+
+    '</strong> with '+best.valid+'% valid when choosing the best of eight answers. We could not verify that the two tests used the same graphs.';
+  const explore=(key,text)=>'<button type="button" class="link" data-release="'+key+'">'+text+' '+icon('arrow')+'</button>';
+  $('llmLocalRows').innerHTML=['all','first100'].map(key=>{
+    const s=local[key];
+    return '<tr><td>'+explore(key,key==='all'?'Fresh LoRA · all 300':'Fresh LoRA · first 100')+
+      '<small>'+s.optimal+' / '+s.total+' optimal</small></td><td>'+pc(100*s.valid/s.total)+
+      '<small>'+s.valid+' / '+s.total+'</small></td><td><b>'+pc(s.gap,2)+'</b></td></tr>';
+  }).join('');
+  $('llmPaperRows').innerHTML=mixed.map(m=>'<tr><td>LLMCoSolver<small>'+m.training+
+    ' · '+(m.n===1?'one answer':'best of '+m.n)+'</small></td><td>'+m.valid+'%</td><td><b>'+pc(m.gap,2)+'</b></td></tr>').join('');
+  function plot(){
+    const metric=$('llmMetric').value;
+    const isGap=metric==='gap',cap=isGap?2.5:100;
+    function bar(value,method){
+      return '<div class="llmBar"><span class="llmTrack" aria-hidden="true"><i style="width:'+100*value/cap+
+        '%"></i></span><b aria-label="'+method+' '+pc(value,2)+'">'+pc(value,2)+'</b></div>';
+    }
+    $('llmBands').innerHTML=Object.entries(published).map(([key,ref])=>{
+      const s=local[key];
+      return '<div class="llmGroup"><div>'+explore(key,releaseGroups[key][0]+' vertices')+
+        '<small>'+s.optimal+' optimal · '+s.valid+'/'+s.total+' valid</small></div><div>'+
+        bar(s[metric],'Fresh LoRA')+bar(ref[metric],'LLMCoSolver')+'</div></div>';
+    }).join('');
+    $('llmRule').textContent=isGap?
+      'Lower is better. The gap is the percentage by which the selected set falls short of the optimum. Each valid answer counts equally.':
+      'Higher is better. LoRA percentages use valid answers only, following the released scorer. A gap of exactly '+metric+'% is excluded. Table 2 percentages are shown as published.';
+  }
+  $('llmMetric').onchange=plot;
+  plot();
+  $('llmcosolver').addEventListener('click',event=>{
+    const button=event.target.closest('button[data-release]');
+    if(!button)return;
+    choosePanel('public');updatePanel();goGraphs(-1,button.dataset.release);
+  });
+  const big=local.large;
+  $('llmLarge').textContent='The LoRA found '+big.optimal+' optima in '+big.total+
+    ' graphs with 70–100 vertices. All '+big.valid+' answers were valid, with a mean gap of '+pc(big.gap,2)+
+    '. On its large graphs, LLMCoSolver increased validity from 52% with one candidate to 92% with 64 candidates.';
+  $('llmSampling').innerHTML=sampling.map(([n,valid,g])=>'<tr><td>'+n+'</td><td>'+valid+'%</td><td>'+pc(g,2)+'</td></tr>').join('');
+  $('llmCSV').onclick=()=>{
+    const out=[['model','evaluation','vertices','candidates','graphs','valid_count','optimal_count',
+      'valid_pct','mean_gap_valid_pct','gap_lt_1_pct','gap_lt_5_pct','gap_lt_10_pct','source']];
+    for(const [key,s] of Object.entries(local)){
+      const group=key==='all'||key==='first100'?'10–100':releaseGroups[key][0];
+      out.push(['Fresh LoRA',key==='first100'?'First 100 released graphs':'Released graphs',group,1,
+        s.total,s.valid,s.optimal,100*s.valid/s.total,s.gap,s[1],s[5],s[10],'Public 10–100 · valid-only gaps']);
+    }
+    for(const m of mixed)out.push(['LLMCoSolver',m.training,'Mixed',m.n,null,null,null,m.valid,m.gap,null,null,null,paper+'#page=7']);
+    for(const [key,s] of Object.entries(published))out.push(['LLMCoSolver','SFT + RL',releaseGroups[key][0],8,
+      100,null,null,null,s.gap,s[1],s[5],s[10],paper+'#page=8']);
+    for(const [n,v,g] of sampling)out.push(['LLMCoSolver','SFT + RL','70–100',n,null,null,null,v,g,null,null,null,paper+'#page=30']);
+    csv('llmcosolver-mis-comparison',out);
+  };
+}
+setupLLMCoSolver();
 
 // Paired comparisons reuse existing case IDs and coordinates. Keep the two
 // smaller panels disjoint even where both have a vertex count of 100.
