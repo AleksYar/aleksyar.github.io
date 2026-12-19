@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "snapshot_at": "2026-12-19T15:47:58.419232+02:00",
-  "exported_at": "2026-12-19T16:20:18.330151+02:00",
+  "snapshot_at": "2026-12-19T16:32:11.842971+02:00",
+  "exported_at": "2026-12-19T16:32:26.613730+02:00",
   "experiment_count": 86,
   "primary_report_count": 87,
   "status_counts": {
@@ -14,20 +14,20 @@
     "failed": 1
   },
   "html_pages": 112,
-  "verified_links": 3253,
-  "bytes": 346682872,
+  "verified_links": 3276,
+  "bytes": 346697092,
   "files": [
     {
       "path": "dashboard-simple.html",
-      "bytes": 232682,
-      "sha256": "6bf16fcf13c4ecb49fcecd276f0720c0402eccbf36401a1a7f5ade2472e40b4d",
-      "source_sha256": "ad014b4e325217bbb94de39df6bd769d4fe86b9b5875f1f2ed16b51096f94f2a"
+      "bytes": 233013,
+      "sha256": "05ee514450fdff8c97dd03a26584111ec537b0377b94c63f26773b3fb6fbd4a6",
+      "source_sha256": "181fa305a7f90b127365d42617bd367ad1c260021764ad6df0f892329bf17bfc"
     },
     {
       "path": "dashboard.html",
-      "bytes": 531251,
-      "sha256": "2514c6ae2c474cee802c58c0b71a185cf9026f38e1fb283eba0912d619d092ee",
-      "source_sha256": "2048be6afe00b314716ec037ab9938552a3c4341cad6d584844ef56c39ffaca9"
+      "bytes": 545140,
+      "sha256": "35f7b2709ef5a8e752b40a7c9193ce136ed171494b1c4c63467638244a77a225",
+      "source_sha256": "b1e44ddcdf877ccc0de3d4e23201969c072cee0476edf73ff35f8105cd18da09"
     },
     {
       "path": "diagnostics/2026-10-07-mac-diagnostic.json",
